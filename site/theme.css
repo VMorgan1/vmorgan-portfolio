@@ -1,0 +1,278 @@
+/* Every colour on the site, once by day and once by night. The other files only use these names.
+   sky.js picks day or night from the visitor's clock. */
+
+:root {
+  color-scheme: light;
+  /* Surfaces, from the page up to the parts that sit highest */
+  --c-page: #f7f7f7;
+  --c-paper: #fff;
+  --c-paper-low: #eef0f1;
+  --c-raised: #fff;
+  --c-sunk: #ecedee;
+  --c-chip: #f1f2f3;
+  --c-chip-hover: #e7e9ea;
+  --c-edge: #fff;
+  --c-plate: #fff;
+  --c-portrait: #fff;
+  /* Writing and icons */
+  --c-strong: #000;
+  --c-ink: #1a1d21;
+  --c-title: #3b454c;
+  --c-text: #3f484e;
+  --c-soft: #61696e;
+  --c-chip-ink: #59646a;
+  --c-button-ink: #5b6368;
+  --c-hint: #6b7276;
+  --c-hint-low: #737b80;
+  --c-idle: #7b8387;
+  --c-icon: #858c90;
+  --c-icon-low: #a3a7a9;
+  --c-rule: #b9bec1;
+  --c-arrow: #2c2f33;
+  --c-name: #1c3040;
+  --c-link: #12395c;
+  --c-focus: #1e6fd9;
+  /* Dark buttons and labels turn light at night, so they still stand out */
+  --c-button-top: #3a3e42;
+  --c-button: #1a1d21;
+  --c-on-ink: #fff;
+  /* Tags and coloured answers */
+  --c-red: #b70505;
+  --c-red-a: #efd6d7;
+  --c-red-b: #fbe6e6;
+  --c-purple: #5e2a9c;
+  --c-purple-a: #e2d9ee;
+  --c-purple-b: #f0e9f8;
+  --c-blue-bg: #d9e8fd;
+  --c-blue-ink: #1552a8;
+  --c-rose-bg: #f8dcdd;
+  --c-gold-bg: #ffe9a8;
+  --c-gold-ink: #7a4d00;
+  --c-lilac-bg: #e8def5;
+  --c-green-bg: #d3f0e3;
+  --c-green-ink: #0b6345;
+  --c-pink-bg: #fbdcee;
+  --c-pink-ink: #a3176b;
+  --c-teal-bg: #cfeef3;
+  --c-teal-ink: #0d5f6e;
+  --c-orange-bg: #ffe0cc;
+  --c-orange-ink: #9a3f08;
+  /* Company tags on Me that would get lost in the dark */
+  --c-tag-maroon: #5c0632;
+  --c-tag-grey: #e4e6e7;
+  --c-tag-grey-ink: #59646a;
+  /* Glass menus */
+  --c-glass-72: rgba(250, 251, 251, 0.72);
+  --c-glass-90: rgba(250, 251, 251, 0.90);
+  --c-glass-94: rgba(250, 251, 251, 0.94);
+  /* The page colour, see-through: soft edges and the veil behind pop-ups */
+  --c-haze-0: rgba(247, 247, 247, 0);
+  --c-haze-10: rgba(247, 247, 247, 0.1);
+  --c-haze-32: rgba(247, 247, 247, 0.32);
+  --c-haze-60: rgba(247, 247, 247, 0.6);
+  --c-haze-79: rgba(247, 247, 247, 0.79);
+  --c-haze-86: rgba(247, 247, 247, 0.86);
+  --c-haze-91: rgba(247, 247, 247, 0.91);
+  --c-haze-98: rgba(247, 247, 247, 0.975);
+  --c-haze-100: rgba(247, 247, 247, 1);
+  /* Shadows: soft blue-grey by day, deeper black at night */
+  --c-shade-05: rgba(59, 76, 86, 0.05);
+  --c-shade-10: rgba(59, 76, 86, 0.10);
+  --c-shade-12: rgba(59, 76, 86, 0.12);
+  --c-shade-13: rgba(59, 76, 86, 0.13);
+  --c-shade-16: rgba(59, 76, 86, 0.16);
+  --c-shade-18: rgba(59, 76, 86, 0.18);
+  --c-shade-20: rgba(59, 76, 86, 0.20);
+  --c-deep-05: rgba(45, 60, 70, 0.05);
+  --c-deep-07: rgba(45, 60, 70, 0.07);
+  --c-deep-08: rgba(45, 60, 70, 0.08);
+  --c-deep-10: rgba(45, 60, 70, 0.10);
+  --c-deep-14: rgba(45, 60, 70, 0.14);
+  --c-deep-18: rgba(45, 60, 70, 0.18);
+  --c-deep-22: rgba(45, 60, 70, 0.22);
+  --c-deep-24: rgba(45, 60, 70, 0.24);
+  --c-deep-26: rgba(45, 60, 70, 0.26);
+  --c-button-shade: rgba(26, 29, 33, 0.18);
+  /* How bright the pictures are. */
+  --picture: 1;
+}
+
+.is-night {
+  color-scheme: dark;
+  /* Surfaces, from the page up to the parts that sit highest */
+  --c-page: #12161c;
+  --c-paper: #1d232b;
+  --c-paper-low: #181d24;
+  --c-raised: #343d49;
+  --c-sunk: #262d36;
+  --c-chip: #2a323c;
+  --c-chip-hover: #37414d;
+  --c-edge: #39434f;
+  --c-plate: #eef1f4;
+  --c-portrait: #46525f;
+  /* Writing and icons */
+  --c-strong: #ffffff;
+  --c-ink: #eef1f4;
+  --c-title: #d3dae0;
+  --c-text: #c5cdd4;
+  --c-soft: #a5afb8;
+  --c-chip-ink: #b9c3cb;
+  --c-button-ink: #e3e8ec;
+  --c-hint: #a2acb5;
+  --c-hint-low: #97a2ac;
+  --c-idle: #8f9aa4;
+  --c-icon: #95a0aa;
+  --c-icon-low: #8893a0;
+  --c-rule: #5d6874;
+  --c-arrow: #dfe5ea;
+  --c-name: #eef3f7;
+  --c-link: #a3cdf5;
+  --c-focus: #7fb6ff;
+  /* Dark buttons and labels turn light at night, so they still stand out */
+  --c-button-top: #ffffff;
+  --c-button: #dbe1e7;
+  --c-on-ink: #12161c;
+  /* Tags and coloured answers */
+  --c-red: #ff9a93;
+  --c-red-a: #4b2226;
+  --c-red-b: #3a1e22;
+  --c-purple: #d0b5f9;
+  --c-purple-a: #3d2f58;
+  --c-purple-b: #302746;
+  --c-blue-bg: #1d3a63;
+  --c-blue-ink: #a9cdff;
+  --c-rose-bg: #5a2529;
+  --c-gold-bg: #54410f;
+  --c-gold-ink: #ffd977;
+  --c-lilac-bg: #43325f;
+  --c-green-bg: #164a37;
+  --c-green-ink: #8fe3c1;
+  --c-pink-bg: #5a2145;
+  --c-pink-ink: #ffa9d8;
+  --c-teal-bg: #12474f;
+  --c-teal-ink: #92e1ee;
+  --c-orange-bg: #5b3016;
+  --c-orange-ink: #ffbd94;
+  /* Company tags on Me that would get lost in the dark */
+  --c-tag-maroon: #8f1753;
+  --c-tag-grey: #36404b;
+  --c-tag-grey-ink: #d3dae0;
+  /* Glass menus */
+  --c-glass-72: rgba(34, 41, 50, 0.76);
+  --c-glass-90: rgba(34, 41, 50, 0.92);
+  --c-glass-94: rgba(34, 41, 50, 0.95);
+  /* The page colour, see-through: soft edges and the veil behind pop-ups */
+  --c-haze-0: rgba(18, 22, 28, 0);
+  --c-haze-10: rgba(18, 22, 28, 0.1);
+  --c-haze-32: rgba(18, 22, 28, 0.32);
+  --c-haze-60: rgba(18, 22, 28, 0.6);
+  --c-haze-79: rgba(18, 22, 28, 0.79);
+  --c-haze-86: rgba(18, 22, 28, 0.86);
+  --c-haze-91: rgba(18, 22, 28, 0.91);
+  --c-haze-98: rgba(18, 22, 28, 0.975);
+  --c-haze-100: rgba(18, 22, 28, 1);
+  /* Shadows: soft blue-grey by day, deeper black at night */
+  --c-shade-05: rgba(0, 0, 0, 0.13);
+  --c-shade-10: rgba(0, 0, 0, 0.26);
+  --c-shade-12: rgba(0, 0, 0, 0.31);
+  --c-shade-13: rgba(0, 0, 0, 0.34);
+  --c-shade-16: rgba(0, 0, 0, 0.42);
+  --c-shade-18: rgba(0, 0, 0, 0.47);
+  --c-shade-20: rgba(0, 0, 0, 0.52);
+  --c-deep-05: rgba(0, 0, 0, 0.13);
+  --c-deep-07: rgba(0, 0, 0, 0.18);
+  --c-deep-08: rgba(0, 0, 0, 0.21);
+  --c-deep-10: rgba(0, 0, 0, 0.26);
+  --c-deep-14: rgba(0, 0, 0, 0.36);
+  --c-deep-18: rgba(0, 0, 0, 0.47);
+  --c-deep-22: rgba(0, 0, 0, 0.57);
+  --c-deep-24: rgba(0, 0, 0, 0.62);
+  --c-deep-26: rgba(0, 0, 0, 0.62);
+  --c-button-shade: rgba(0, 0, 0, 0.4);
+  --picture: 0.86;
+}
+
+/* Registering the colours lets the browser move smoothly from one to the other at nightfall. */
+@property --c-page { syntax: "<color>"; inherits: true; initial-value: #f7f7f7; }
+@property --c-paper { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --c-paper-low { syntax: "<color>"; inherits: true; initial-value: #eef0f1; }
+@property --c-raised { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --c-sunk { syntax: "<color>"; inherits: true; initial-value: #ecedee; }
+@property --c-chip { syntax: "<color>"; inherits: true; initial-value: #f1f2f3; }
+@property --c-chip-hover { syntax: "<color>"; inherits: true; initial-value: #e7e9ea; }
+@property --c-edge { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --c-portrait { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --c-plate { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --c-strong { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --c-ink { syntax: "<color>"; inherits: true; initial-value: #1a1d21; }
+@property --c-title { syntax: "<color>"; inherits: true; initial-value: #3b454c; }
+@property --c-text { syntax: "<color>"; inherits: true; initial-value: #3f484e; }
+@property --c-soft { syntax: "<color>"; inherits: true; initial-value: #61696e; }
+@property --c-chip-ink { syntax: "<color>"; inherits: true; initial-value: #59646a; }
+@property --c-button-ink { syntax: "<color>"; inherits: true; initial-value: #5b6368; }
+@property --c-hint { syntax: "<color>"; inherits: true; initial-value: #6b7276; }
+@property --c-hint-low { syntax: "<color>"; inherits: true; initial-value: #737b80; }
+@property --c-idle { syntax: "<color>"; inherits: true; initial-value: #7b8387; }
+@property --c-icon { syntax: "<color>"; inherits: true; initial-value: #858c90; }
+@property --c-icon-low { syntax: "<color>"; inherits: true; initial-value: #a3a7a9; }
+@property --c-rule { syntax: "<color>"; inherits: true; initial-value: #b9bec1; }
+@property --c-arrow { syntax: "<color>"; inherits: true; initial-value: #2c2f33; }
+@property --c-name { syntax: "<color>"; inherits: true; initial-value: #1c3040; }
+@property --c-link { syntax: "<color>"; inherits: true; initial-value: #12395c; }
+@property --c-focus { syntax: "<color>"; inherits: true; initial-value: #1e6fd9; }
+@property --c-button-top { syntax: "<color>"; inherits: true; initial-value: #3a3e42; }
+@property --c-button { syntax: "<color>"; inherits: true; initial-value: #1a1d21; }
+@property --c-on-ink { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --c-red { syntax: "<color>"; inherits: true; initial-value: #b70505; }
+@property --c-red-a { syntax: "<color>"; inherits: true; initial-value: #efd6d7; }
+@property --c-red-b { syntax: "<color>"; inherits: true; initial-value: #fbe6e6; }
+@property --c-purple { syntax: "<color>"; inherits: true; initial-value: #5e2a9c; }
+@property --c-purple-a { syntax: "<color>"; inherits: true; initial-value: #e2d9ee; }
+@property --c-purple-b { syntax: "<color>"; inherits: true; initial-value: #f0e9f8; }
+@property --c-blue-bg { syntax: "<color>"; inherits: true; initial-value: #d9e8fd; }
+@property --c-blue-ink { syntax: "<color>"; inherits: true; initial-value: #1552a8; }
+@property --c-rose-bg { syntax: "<color>"; inherits: true; initial-value: #f8dcdd; }
+@property --c-gold-bg { syntax: "<color>"; inherits: true; initial-value: #ffe9a8; }
+@property --c-gold-ink { syntax: "<color>"; inherits: true; initial-value: #7a4d00; }
+@property --c-lilac-bg { syntax: "<color>"; inherits: true; initial-value: #e8def5; }
+@property --c-green-bg { syntax: "<color>"; inherits: true; initial-value: #d3f0e3; }
+@property --c-green-ink { syntax: "<color>"; inherits: true; initial-value: #0b6345; }
+@property --c-pink-bg { syntax: "<color>"; inherits: true; initial-value: #fbdcee; }
+@property --c-pink-ink { syntax: "<color>"; inherits: true; initial-value: #a3176b; }
+@property --c-teal-bg { syntax: "<color>"; inherits: true; initial-value: #cfeef3; }
+@property --c-teal-ink { syntax: "<color>"; inherits: true; initial-value: #0d5f6e; }
+@property --c-orange-bg { syntax: "<color>"; inherits: true; initial-value: #ffe0cc; }
+@property --c-orange-ink { syntax: "<color>"; inherits: true; initial-value: #9a3f08; }
+@property --c-tag-maroon { syntax: "<color>"; inherits: true; initial-value: #5c0632; }
+@property --c-tag-grey { syntax: "<color>"; inherits: true; initial-value: #e4e6e7; }
+@property --c-tag-grey-ink { syntax: "<color>"; inherits: true; initial-value: #59646a; }
+@property --c-glass-72 { syntax: "<color>"; inherits: true; initial-value: rgba(250, 251, 251, 0.72); }
+@property --c-glass-90 { syntax: "<color>"; inherits: true; initial-value: rgba(250, 251, 251, 0.90); }
+@property --c-glass-94 { syntax: "<color>"; inherits: true; initial-value: rgba(250, 251, 251, 0.94); }
+@property --c-haze-0 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 0); }
+@property --c-haze-10 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 0.1); }
+@property --c-haze-32 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 0.32); }
+@property --c-haze-60 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 0.6); }
+@property --c-haze-79 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 0.79); }
+@property --c-haze-86 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 0.86); }
+@property --c-haze-91 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 0.91); }
+@property --c-haze-98 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 0.975); }
+@property --c-haze-100 { syntax: "<color>"; inherits: true; initial-value: rgba(247, 247, 247, 1); }
+@property --c-shade-05 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 76, 86, 0.05); }
+@property --c-shade-10 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 76, 86, 0.10); }
+@property --c-shade-12 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 76, 86, 0.12); }
+@property --c-shade-13 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 76, 86, 0.13); }
+@property --c-shade-16 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 76, 86, 0.16); }
+@property --c-shade-18 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 76, 86, 0.18); }
+@property --c-shade-20 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 76, 86, 0.20); }
+@property --c-deep-05 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.05); }
+@property --c-deep-07 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.07); }
+@property --c-deep-08 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.08); }
+@property --c-deep-10 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.10); }
+@property --c-deep-14 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.14); }
+@property --c-deep-18 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.18); }
+@property --c-deep-22 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.22); }
+@property --c-deep-24 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.24); }
+@property --c-deep-26 { syntax: "<color>"; inherits: true; initial-value: rgba(45, 60, 70, 0.26); }
+@property --c-button-shade { syntax: "<color>"; inherits: true; initial-value: rgba(26, 29, 33, 0.18); }
+@property --picture { syntax: "<number>"; inherits: true; initial-value: 1; }

@@ -241,18 +241,22 @@ function brightnessAt(x, y) {
     if (across >= 0 && across < 1 && down >= 0 && down < 1) top = { card, across, down };
   }
   const map = top && brightnessOf(top.card);
-  return map ? map[Math.floor(top.down * GRID) * GRID + Math.floor(top.across * GRID)] : 1;
+  return map ? map[Math.floor(top.down * GRID) * GRID + Math.floor(top.across * GRID)] : null;
 }
+
+const needsHelp = (brightness, night) => brightness !== null && (night ? brightness > 0.34 : brightness < 0.62);
+window.addEventListener("skychange", () => { nextNavCheck = 0; }); // sky.js
 
 function tintNav(time) {
   if (time < nextNavCheck) return;
   nextNavCheck = time + 120;
   const box = stage.getBoundingClientRect();
+  const night = root.classList.contains("is-night"); // By day the icons need help over dark designs, at night over light ones.
   navIcons.forEach((icon) => {
     const place = icon.getBoundingClientRect();
     const x = (place.left + place.width / 2 - box.left - box.width / 2) / scale;
     const y = (place.top + place.height / 2 - box.top - box.height / 2) / scale;
-    icon.classList.toggle("is-over-dark", place.top < box.bottom && brightnessAt(x, y) < 0.62);
+    icon.classList.toggle("is-over-dark", place.top < box.bottom && needsHelp(brightnessAt(x, y), night));
   });
 }
 

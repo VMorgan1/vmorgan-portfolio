@@ -1,0 +1,57 @@
+/* Nightfall and daybreak (sky.js). The page's own colours move underneath while light passes over it. */
+
+/* Each colour is named here because browsers leave named colours out of "all".
+   Surfaces darken slowly. Writing changes over quickly at the halfway point, so it can be read almost throughout. */
+.is-turning {
+  --flip: 760ms ease-in-out 3480ms;
+  --drift: 5400ms cubic-bezier(0.42, 0, 0.58, 1) 1200ms;
+  transition:
+    --c-page var(--drift), --c-paper var(--drift), --c-paper-low var(--drift), --c-raised var(--drift), --c-sunk var(--drift), --c-chip var(--drift),
+    --c-chip-hover var(--drift), --c-edge var(--drift), --c-portrait var(--drift), --c-plate var(--drift), --c-button-top var(--drift), --c-button var(--drift),
+    --c-red-a var(--drift), --c-red-b var(--drift), --c-purple-a var(--drift), --c-purple-b var(--drift), --c-blue-bg var(--drift), --c-rose-bg var(--drift),
+    --c-gold-bg var(--drift), --c-lilac-bg var(--drift), --c-green-bg var(--drift), --c-pink-bg var(--drift), --c-teal-bg var(--drift), --c-orange-bg var(--drift),
+    --c-tag-maroon var(--drift), --c-tag-grey var(--drift), --c-glass-72 var(--drift), --c-glass-90 var(--drift), --c-glass-94 var(--drift), --c-haze-0 var(--drift),
+    --c-haze-10 var(--drift), --c-haze-32 var(--drift), --c-haze-60 var(--drift), --c-haze-79 var(--drift), --c-haze-86 var(--drift), --c-haze-91 var(--drift),
+    --c-haze-98 var(--drift), --c-haze-100 var(--drift), --c-shade-05 var(--drift), --c-shade-10 var(--drift), --c-shade-12 var(--drift), --c-shade-13 var(--drift),
+    --c-shade-16 var(--drift), --c-shade-18 var(--drift), --c-shade-20 var(--drift), --c-deep-05 var(--drift), --c-deep-07 var(--drift), --c-deep-08 var(--drift),
+    --c-deep-10 var(--drift), --c-deep-14 var(--drift), --c-deep-18 var(--drift), --c-deep-22 var(--drift), --c-deep-24 var(--drift), --c-deep-26 var(--drift),
+    --c-button-shade var(--drift), --picture var(--drift),
+    --c-strong var(--flip), --c-ink var(--flip), --c-title var(--flip), --c-text var(--flip), --c-soft var(--flip), --c-chip-ink var(--flip),
+    --c-button-ink var(--flip), --c-hint var(--flip), --c-hint-low var(--flip), --c-idle var(--flip), --c-icon var(--flip), --c-icon-low var(--flip),
+    --c-rule var(--flip), --c-arrow var(--flip), --c-name var(--flip), --c-link var(--flip), --c-focus var(--flip), --c-on-ink var(--flip),
+    --c-red var(--flip), --c-purple var(--flip), --c-tag-grey-ink var(--flip), --c-blue-ink var(--flip), --c-gold-ink var(--flip), --c-green-ink var(--flip),
+    --c-pink-ink var(--flip), --c-teal-ink var(--flip), --c-orange-ink var(--flip);
+}
+/* These fade on hover. While the sky turns, that would make them lag behind the rest. */
+.is-turning :is(.dock-item, .service h3, .need, .channel, .masonry-card, .case-study-card),
+.is-turning .outline a::before { transition: none; }
+
+.sky { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.sky i { position: absolute; display: block; }
+.sky-deep { inset: 0; background: linear-gradient(rgba(24, 27, 74, 0.86), rgba(50, 42, 104, 0.62) 38%, rgba(116, 64, 118, 0.3) 72%, rgba(116, 64, 118, 0)); opacity: 0; will-change: transform, opacity; }
+.sky-sun { left: -25%; right: -25%; bottom: -55vh; height: 130vh; background: radial-gradient(closest-side, rgba(255, 186, 96, 0.78), rgba(255, 138, 92, 0.46) 38%, rgba(226, 92, 122, 0.2) 68%, rgba(226, 92, 122, 0)); opacity: 0; will-change: transform, opacity; }
+.sky-stars { left: 0; top: 0; width: 1.6px; height: 1.6px; border-radius: 50%; opacity: 0; will-change: opacity; }
+
+.is-dusk .sky-sun { animation: sun-down 6000ms ease-in-out both; }
+.is-dusk .sky-deep { animation: night-down 8400ms ease-in-out both; }
+.is-dusk .sky-stars { animation: stars-out 4600ms ease-in-out 3900ms both; }
+.is-dusk .sky-stars:nth-of-type(4) { animation-delay: 3500ms; animation-duration: 4200ms; }
+.is-dusk .sky-stars:nth-of-type(5) { animation-delay: 4350ms; animation-duration: 4100ms; }
+@keyframes sun-down { from { opacity: 0; transform: translateY(-16vh); } 32% { opacity: 1; } 60% { opacity: 0.85; } to { opacity: 0; transform: translateY(42vh); } }
+@keyframes night-down { from, 8% { opacity: 0; transform: translateY(-70%); } 46% { opacity: 0.9; } 62% { opacity: 0.8; transform: none; } to { opacity: 0; transform: none; } }
+@keyframes stars-out { from { opacity: 0; } 30% { opacity: 0.95; } 45% { opacity: 0.5; } 62% { opacity: 1; } to { opacity: 0; } }
+
+.is-dawn .sky-sun { animation: sun-up 8200ms ease-in-out both; }
+.is-dawn .sky-deep { animation: night-lift 4600ms ease-in-out both; }
+.is-dawn .sky-stars { animation: stars-gone 3200ms ease-in-out both; }
+@keyframes sun-up { from { opacity: 0; transform: translateY(44vh); } 45% { opacity: 0.95; } 62% { opacity: 0.7; } to { opacity: 0; transform: translateY(-22vh); } }
+@keyframes night-lift { from { opacity: 0; } 30% { opacity: 0.6; transform: none; } to { opacity: 0; transform: translateY(-70%); } }
+@keyframes stars-gone { from { opacity: 0; } 25% { opacity: 0.9; } to { opacity: 0; } }
+
+/* ---------- Night, where a colour alone is not enough ---------- */
+
+::selection { background: var(--c-ink); color: var(--c-on-ink); }
+/* White artwork would glare on a dark page, so previews dim a little. Opened designs keep their true colours. */
+:is(.project-frame, .shot, .scrap, .masonry-visual, .project-visual, .piece-cover, .piece-pop, .search-results) img { opacity: var(--picture); }
+.is-night .job-logo:not(.is-mark) { margin-left: 0; } /* Some logos are black, so at night they sit on a light plate. */
+.job-logo { border-radius: 10px; background: var(--c-plate); }

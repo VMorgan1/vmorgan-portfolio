@@ -1,8 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="is-landing">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>VMorgan Design</title>
     <meta
       name="description"
@@ -31,7 +31,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://www.vmorgan.design/" />
-    <meta name="theme-color" content="#fbfcf8" />
+    <meta name="theme-color" content="#f7f7f7" />
     <meta name="msapplication-TileImage" content="/apple-touch-icon.png" />
     <script type="application/ld+json">
       {
@@ -86,650 +86,279 @@
         ]
       }
     </script>
-    <link
-      rel="preload"
-      href="./assets/fonts/manrope-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preload" href="./site/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./site/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./site/fonts.css" />
+    <link rel="stylesheet" href="./site/base.css" />
+    <link rel="stylesheet" href="./site/nav.css" />
+    <link rel="stylesheet" href="./site/styles.css" />
+    <link rel="stylesheet" href="./site/services.css" />
+    <link rel="stylesheet" href="./site/insights.css" />
+    <link rel="stylesheet" href="./site/reader.css" />
+    <link rel="stylesheet" href="./site/contact.css" />
+    <script src="./site/opening.js"></script>
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="8SJC3QsYEuKfLDMnkU3dZA" async></script>
     <script defer src="./js/analytics.js"></script>
   </head>
   <body>
-    <div class="page-shell">
-      <header class="topbar">
-        <a class="brand" href="#hero" aria-label="VMorgan.design home">
-          <img class="brand-logo" src="./assets/Logo.svg" width="64" height="40" alt="" />
-          <span class="brand-copy">
-            <strong>VMorgan Design</strong>
-          </span>
-        </a>
-        <nav class="main-nav desktop-nav" aria-label="Primary">
-          <a href="./designs.html">Designs</a>
-          <a href="./insights.html">Insights</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="nav-actions">
-          <a class="button button-secondary" href="#contact">Contact Me</a>
-          <a class="button" href="#services">My Services</a>
-        </div>
-        <details class="nav-menu">
-          <summary class="nav-menu-toggle" aria-label="Open navigation menu">
-            <img src="./assets/menu.svg" width="24" height="24" alt="" />
-          </summary>
-          <div class="nav-menu-panel">
-            <nav class="main-nav" aria-label="Mobile primary">
-              <a href="./designs.html">Designs</a>
-              <a href="./insights.html">Insights</a>
-              <a href="#services">Services</a>
-              <a href="#contact">Contact</a>
-            </nav>
-          </div>
-        </details>
-      </header>
+    <nav class="dock" aria-label="Main">
+      <span class="dock-pill" id="dock-pill" aria-hidden="true"></span>
+      <a class="dock-item is-active" href="#home" data-section="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 2.6h1.6l2.1 9.1-9.3 1.9V8.2a5.6 5.6 0 0 1 5.6-5.6Zm3.2 0h4.4a5.6 5.6 0 0 1 5.6 5.6v7.6a5.6 5.6 0 0 1-5.5 5.6ZM2.6 15.2l9.6-2 1.9 8.2H8.2a5.6 5.6 0 0 1-5.6-5.6Z" /></svg>
+        <span>Work</span>
+      </a>
+      <a class="dock-item" href="#me" data-section="me">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.6" r="3.8" /><path d="M12 12.2c5 0 8.4 2.6 8.4 5.4 0 2.5-3.4 3.8-8.4 3.8s-8.4-1.3-8.4-3.8c0-2.8 3.4-5.4 8.4-5.4Z" /></svg>
+        <span>Me</span>
+      </a>
+      <a class="dock-item" href="#services" data-section="services">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 2.700a3.600 3.600 0 0 1 3.400 0l6.600 3.500a1.600 1.600 0 0 1 0 2.800l-6.600 3.500a3.600 3.600 0 0 1-3.400 0L3.700 9a1.600 1.600 0 0 1 0-2.800Z" /><path d="M3.300 11.300 9.300 14.500a5.700 5.700 0 0 0 5.400 0l6-3.200c1.100.8 1 2.400-.3 3.100l-6.700 3.500a3.600 3.600 0 0 1-3.400 0l-6.700-3.500c-1.300-.7-1.400-2.300-.3-3.100Z" /><path d="M3.300 16.300l6 3.200a5.700 5.700 0 0 0 5.400 0l6-3.200c1.100.8 1 2.400-.3 3.100l-5 2.600a7.300 7.300 0 0 1-6.800 0l-5-2.600c-1.300-.7-1.400-2.300-.3-3.100Z" /></svg>
+        <span>Services</span>
+      </a>
+      <a class="dock-item" href="#insights" data-section="insights">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m11.600 3.300 6.200-1.100a4 4 0 0 1 4.600 3.200l1.100 6.200a4 4 0 0 1-3.200 4.600l-6.200 1.100a4 4 0 0 1-4.600-3.200L8.400 7.900a4 4 0 0 1 3.200-4.600Zm1.300 4.500a.8.8 0 0 0 .3 1.600l5.400-1a.8.8 0 0 0-.3-1.600Zm.8 3.700a.8.8 0 0 0 .3 1.600l3-.5a.8.8 0 0 0-.3-1.600Z" /><path d="M6.700 6.600 3.800 7.700a4 4 0 0 0-2.400 5.100l2.200 5.900a4 4 0 0 0 5.100 2.400l3.700-1.400a5.700 5.700 0 0 1-4.700-4.700Z" /></svg>
+        <span>Insights</span>
+      </a>
+      <a class="dock-item" href="#contact" data-section="contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.900 3.300 10.700 6.500c.6 1 .4 2-.4 2.800L9 10.600c1.100 2 2.400 3.300 4.400 4.400l1.300-1.300c.8-.8 1.800-1 2.800-.4l3.200 1.800c1.200.7 1.400 2 .5 3.100l-1.400 1.700c-1 1.200-2.400 1.600-3.900 1.200C9.600 19.400 4.600 14.400 2.900 8.100c-.4-1.500 0-2.900 1.200-3.900l1.700-1.400c1.100-.9 2.400-.7 3.100.5Z" /></svg>
+        <span>Contact</span>
+      </a>
+    </nav>
 
-      <main>
-        <section class="hero panel" id="hero">
-          <div class="hero-copy">
-            <p class="eyebrow">I DESIGN WEB AND PRODUCT EXPERIENCES</p>
-            <h1>Victor Morgan</h1>
-            <p class="hero-role">Product Designer</p>
-            <p class="hero-story">
-              Five years ago, I found product design. Long before then, art was
-              already my language. I drew, sketched, refined details, and built
-              the patience hyper-realism demands. Product design became the
-              place where that craft met problem solving and gave shape to ideas
-              people can actually use and appreciate.
-            </p>
-            <div class="hero-meta">
-              <article>
-                <strong>5</strong>
-                <span class="meta-label">Years Experience</span>
-              </article>
-              <article>
-                <strong>32+</strong>
-                <span class="meta-label">Projects completed</span>
-              </article>
-              <article>
-                <strong>20+</strong>
-                <span class="meta-label">Satisfied clients</span>
-              </article>
-            </div>
-          </div>
-
-          <aside class="hero-rail">
-            <div class="portrait-frame">
-              <img
-                class="portrait-image"
-                src="./assets/VMorgan image.avif"
-                width="720"
-                height="900"
-                fetchpriority="high"
-                decoding="async"
-                alt="Portrait of Victor Morgan"
-              />
-            </div>
-          </aside>
-        </section>
-
-        <section class="panel" id="experience">
-          <div class="section-head">
-            <p class="eyebrow">Work experience</p>
-            <h2>Selected roles and collaborations</h2>
-          </div>
-          <div class="timeline">
-            <article class="timeline-item">
-              <span class="timeline-period">2025 - Present</span>
-              <div class="timeline-end">
-                <div class="timeline-copy">
-                  <h3>Founder, Product Designer &amp; Builder</h3>
-                  <p>
-                    <a class="timeline-link" href="https://luzora.app" target="_blank" rel="noopener">Luzora (Gamified Task and Routine <span class="timeline-link-end">Platform)</span></a>
-                  </p>
-                </div>
-                <img class="timeline-logo" src="./assets/Luzora.svg" width="120" height="42" loading="lazy" decoding="async" alt="Luzora logo" />
-              </div>
-            </article>
-            <article class="timeline-item">
-              <span class="timeline-period">Jan - Jun 2026</span>
-              <div class="timeline-end">
-                <div class="timeline-copy">
-                  <h3>Product Designer</h3>
-                  <p>Almost Broke (Design Agency)</p>
-                </div>
-                <img class="timeline-logo logo-shadow" src="./assets/Almost Broke.svg" width="120" height="42" loading="lazy" decoding="async" alt="Almost Broke logo" />
-              </div>
-              
-            </article>
-            <article class="timeline-item">
-              <span class="timeline-period">2025</span>
-              <div class="timeline-end">
-                <div class="timeline-copy">
-                  <h3>UIUX Designer</h3>
-                  <p>Deeproots Earth (Web3)</p>
-                </div>
-                <img class="timeline-logo logo-shadow" src="./assets/Deeproots.svg" width="120" height="42" loading="lazy" decoding="async" alt="Deeproots Earth logo" />
-              </div>
-              
-            </article>
-            <article class="timeline-item">
-              <span class="timeline-period">2023 - 2024</span>
-              <div class="timeline-end">
-                <div class="timeline-copy">
-                  <h3>UIUX Designer</h3>
-                  <p>SwiftWings (Aviation- Flight booking Saas)</p>
-                </div>
-                <img class="timeline-logo" src="./assets/Swift Wings.svg" width="120" height="42" loading="lazy" decoding="async" alt="Swift Wings logo" />
-              </div>
-              
-            </article>
-            <article class="timeline-item">
-              <span class="timeline-period">2023 - 2024</span>
-              <div class="timeline-end">
-                <div class="timeline-copy">
-                  <h3>Product Designer (UIUX)</h3>
-                  <p>Second Wallet (Loan Management Solution)</p>
-                </div>
-                <img class="timeline-logo" src="./assets/Second Wallet.svg" width="120" height="42" loading="lazy" decoding="async" alt="Second Wallet logo" />
-              </div>
-              
-            </article>
-            <article class="timeline-item">
-              <span class="timeline-period">2023</span>
-              <div class="timeline-end">
-                <div class="timeline-copy">
-                  <h3>UIUX Designer</h3>
-                  <p>HackerX (web3 Coding)</p>
-                </div>
-                <img class="timeline-logo" src="./assets/Hacker X.svg" width="120" height="42" loading="lazy" decoding="async" alt="Hacker X logo" />
-              </div>
-              
-            </article>
-          </div>
-        </section>
-
-        <section class="panel" id="designs">
-          <div class="section-head">
-            <p class="eyebrow">Case studies and showcase</p>
-            <h2 id="design-head-title">Products and experiences I have shaped.</h2>
-          </div>
-          <div class="featured-grid" id="projectGrid"></div>
-          <div class="action-insights">
-            <a class="button button-secondary" href="./designs.html#case-studies">
-              View all case studies
-            </a>
-          </div>
-        </section>
-
-        <section class="panel" id="clients">
-          <div class="section-head">
-            <p class="eyebrow">Clients and feedback</p>
-            <h2>Teams I&apos;ve worked with and what they said</h2>
-          </div>
-          <div class="client-band" aria-label="Client logos">
-            <span class="client-logo-card">
-              <img src="./assets/Clients/Almost Broke.svg" width="168" height="48" loading="lazy" decoding="async" alt="Almost Broke logo" />
-            </span>
-            <span class="client-logo-card">
-              <img src="./assets/Clients/Edulaunch box.svg" width="168" height="48" loading="lazy" decoding="async" alt="Edulaunch Box logo" />
-            </span>
-            <span class="client-logo-card">
-              <img src="./assets/Clients/Logo.svg" width="168" height="48" loading="lazy" decoding="async" alt="HackerX logo" />
-            </span>
-            <span class="client-logo-card">
-              <img src="./assets/Clients/News World.svg" width="168" height="48" loading="lazy" decoding="async" alt="News World logo" />
-            </span>
-            <span class="client-logo-card">
-              <img src="./assets/Clients/Puppylove.svg" width="168" height="48" loading="lazy" decoding="async" alt="Puppylove logo" />
-            </span>
-            <span class="client-logo-card">
-              <img src="./assets/Clients/Second Wallet.svg" width="168" height="48" loading="lazy" decoding="async" alt="Second Wallet logo" />
-            </span>
-            <span class="client-logo-card">
-              <img src="./assets/Clients/Swift wings.svg" width="168" height="48" loading="lazy" decoding="async" alt="Swift Wings logo" />
-            </span>
-          </div>
-          <div class="feedback-grid">
-            <article class="quote-card">
-              <p>
-                “Victor brought order to a messy product flow and made the whole
-                team think more clearly.”
-              </p>
-              <p class="quote-copy">
-                "Victor helped us turn a rough product idea into a clear, confident experience. He understood the product direction quickly and brought structure to the screens without slowing the team down."
-              </p>
-              <span>Product Team, Almost Broke</span>
-            </article>
-            <article class="quote-card">
-              <p>
-                “His eye for detail is strong, but what stood out most was how
-                calmly he solved product problems.”
-              </p>
-              <p class="quote-copy">
-                "The Swift Wings flow needed to feel simple despite the complexity behind flight booking. Victor made the experience easier to follow and gave the interface a cleaner sense of trust."
-              </p>
-              <span>Product Lead, Swift Wings</span>
-            </article>
-            <article class="quote-card">
-              <p>
-                “The final experience felt premium without becoming complicated.
-                That balance mattered for our users.”
-              </p>
-              <p class="quote-copy">
-                "For Second Wallet, Victor brought a strong balance of product thinking and visual detail. The final design made the loan management experience feel more organized, modern, and easier to understand."
-              </p>
-              <span>Founder, Second Wallet</span>
-            </article>
-          </div>
-        </section>
-
-        <section class="panel" id="insights">
-          <div class="section-head">
-            
-              <p class="eyebrow">Insights</p>
-              <h2>Thoughts on designing useful products.</h2>
-            
-          </div>
-          <div class="blog-grid" id="homeInsightsGrid"></div>
-          <div class="action-insights">
-            <a class="button button-secondary" href="./insights.html">View all Insights</a>
-          </div>
-        </section>
-
-        <section class="panel" id="more-designs">
-          <div class="section-head">
-            <p class="eyebrow">More designs</p>
-            <h2>More design explorations</h2>
-          </div>
-          <div class="masonry" id="masonryGrid"></div>
-          <div class="action-designs">
-            <a class="button button-secondary" href="./designs.html#design-explorations">View all designs</a>
-          </div>
-        </section>
-
-        <section class="panel" id="services">
-          <div class="section-head">
-            <p class="eyebrow">Services</p>
-            <h2>Ways I can help your product move forward.</h2>
-          </div>
-          <div class="services-layout">
-            <div class="services-list" id="servicesList"></div>
-            <aside class="service-enquiry">
-              <div>
-                <p class="eyebrow" id="request-eyebrow">Custom request</p>
-                <h3>Need other design services?</h3>
-                <p>
-                  If your project does not fit neatly into these options, tell me what you are
-                  building and I will help shape the right design support.
-                </p>
-              </div>
-              <a class="button" href="#contact">Enquire here</a>
-            </aside>
-          </div>
-        </section>
-
-        <section class="panel" id="value">
-          <div class="section-head value-head">
-            <p class="eyebrow">Why work with me</p>
-            <h2 id="value-head">Helping teams design products from idea to handoff.</h2>
-          </div>
-          <div class="value-layout">
-            <article class="value-lead">
-              <span class="kicker">Core value</span>
-              <h3>I turn scattered ideas into products people can actually use.</h3>
-              <p>
-                I can join early when the product is still forming, or step in when an existing
-                experience needs to feel clearer, sharper, and more complete. I listen, ask useful
-                questions, design the experience, polish the interface, and prepare the work so your
-                team can move forward with confidence.
-              </p>
-              <a class="button" href="#contact">Start a conversation</a>
-            </article>
-            <div class="value-grid">
-              <article class="value-card">
-                <span>01</span>
-                <h3>Clearer product direction</h3>
-                <p>
-                  I help teams make sense of what should be built, why it matters, and how people
-                  should move through it.
-                </p>
-              </article>
-              <article class="value-card">
-                <span>02</span>
-                <h3>Interfaces with taste</h3>
-                <p>
-                  My art background shows up in the details: hierarchy, spacing, rhythm, and screens
-                  that feel calm, confident, and intentional.
-                </p>
-              </article>
-              <article class="value-card">
-                <span>03</span>
-                <h3>Ready for the build</h3>
-                <p>
-                  I think beyond the screen, preparing states, patterns, and notes that make the
-                  product easier for developers to understand and ship.
-                </p>
-              </article>
-              <article class="value-card">
-                <span>04</span>
-                <h3>A partner mindset</h3>
-                <p>
-                  I do not disappear into a file and return with mystery screens. I communicate, share
-                  thinking, and stay close to the product goal.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel" id="contact">
-          <div class="section-head">
-            <p class="eyebrow">Contact me</p>
-            <h2>Reach me through any of these channels</h2>
-          </div>
-          <div class="contact-grid">
-            <a class="contact-card" href="mailto:vmorganafc@gmail.com" target="_blank">
-              <span>Email</span>
-              <strong>vmorganafc@gmail.com</strong>
-            </a>
-            <a class="contact-card" href="https://wa.me/2349039113926" target="_blank">
-              <span>WhatsApp</span>
-              <strong>+234 903 911 3926</strong>
-            </a>
-            <a class="contact-card" href="https://www.instagram.com/vmorgan_ui/" target="_blank">
-              <span>Instagram</span>
-              <strong>@vmorgan_ui</strong>
-            </a>
-            <a class="contact-card" href="https://t.me/VMorgan" target="_blank">
-              <span>Telegram</span>
-              <strong>@VMorgan</strong>
-            </a>
-            <a class="contact-card" href="https://x.com/VMorgan_" target="_blank">
-              <span>X</span>
-              <strong>@VMorgan_</strong>
-            </a>
-            <a class="contact-card" href="https://www.linkedin.com/in/ejakhaegbevictor" target="_blank">
-              <span>LinkedIn</span>
-              <strong>Victor Ejakhaegbe</strong>
-            </a>
-          </div>
-        </section>
-
-        <section class="panel" id="faq">
-          <div class="section-head">
-            <p class="eyebrow">FAQ</p>
-            <h2>Questions clients usually ask before we start.</h2>
-          </div>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>What kind of teams are you a great fit for?</summary>
-              <p>
-                I am a strong fit for founders, startups, agencies, and product teams that need
-                someone who can understand the problem, shape the experience, design the interface,
-                and work well with the people building it.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Can you work with an existing product or only new ideas?</summary>
-              <p>
-                Both. I can help shape a new product from scratch, improve an existing experience,
-                redesign a dashboard, make onboarding clearer, or prepare a product for the next
-                stage of growth.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>What do you need from me before starting?</summary>
-              <p>
-                A short brief, the product goal, target audience, timeline, and any existing links,
-                screenshots, brand assets, or references. If the idea is still rough, we can clarify it
-                together during the first call.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Do you also prepare designs for developers?</summary>
-              <p>
-                Yes. I can include organized files, responsive states, interaction notes, reusable
-                patterns, and build guidance so the implementation team has less guesswork.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>How soon can we begin?</summary>
-              <p>
-                That depends on the scope and current availability, but the fastest next step is to
-                book a call or send a short brief. From there, I can confirm timeline, deliverables,
-                and the best way to approach the work.
-              </p>
-            </details>
-          </div>
-        </section>
-      </main>
+    <div class="dock dock-search">
+      <button class="dock-item" id="search-open" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.600 2.400a8.200 8.200 0 1 0 4.900 14.770l3.660 3.660a1.650 1.650 0 0 0 2.330-2.330l-3.660-3.660A8.200 8.200 0 0 0 10.600 2.400Zm0 3.200a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" /></svg>
+        <span>Search</span>
+      </button>
     </div>
 
-    <dialog class="project-modal" id="projectModal">
-      <form method="dialog" class="modal-card">
-        <div class="modal-head">
-          <div>
-            <p class="eyebrow">Project details</p>
-            <h2 id="modalTitle"></h2>
+    <main>
+      <section class="screen home" id="home" aria-label="Work">
+        <div class="stage" id="stage">
+          <div class="canvas" id="canvas">
+            <div class="clearing" id="clearing" aria-hidden="true"></div>
+            <div class="intro" id="intro">
+              <h1><span class="intro-hi">Hi, I’m</span><span class="intro-name">VMorgan</span></h1>
+              <p>I speak the design language and execute from design to production</p>
+              <div class="actions">
+                <a class="btn btn-dark" href="./designs.html">View all jobs</a>
+                <a class="btn btn-light" href="#services">My services</a>
+              </div>
+            </div>
+            <div class="projects" id="projects"></div>
+            <button class="btn btn-light more" id="more" type="button" hidden>Show more designs</button>
           </div>
-          <button class="icon-button" type="submit" aria-label="Close details">
-            ×
-          </button>
         </div>
-        <p id="modalSummary"></p>
-        <div class="modal-tags" id="modalTags"></div>
-        <div class="modal-metrics" id="modalMetrics"></div>
-      </form>
-    </dialog>
+        <div class="seam" aria-hidden="true"></div>
+        <p class="hint" id="hint" aria-hidden="true"></p>
+        <button class="motion" id="motion" type="button">Pause motion</button>
+        <a class="pager pager-down" href="#me" aria-label="Go to Me">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6" /></svg>
+        </a>
+      </section>
 
-    <dialog class="article-modal" id="articleModal">
-      <article class="article-modal-card">
-        <header class="article-modal-head">
-          <div>
-            <p class="eyebrow">Insight</p>
-            <h2 id="articleTitle"></h2>
+      <section class="screen me" id="me" aria-labelledby="me-title">
+        <a class="pager pager-up" href="#home" aria-label="Back to work">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.500 6-6 6 6" /></svg>
+        </a>
+        <div class="me-copy">
+          <div class="avatar">
+            <img src="./site/services/portrait.webp" width="120" height="120" alt="Portrait of Victor Morgan" draggable="false" />
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 38 34"><path d="M11 13v17.500a2 2 0 0 1-2 2H5.500C1 32.500-.8 28 1.800 24.700L8.300 14c1-1.500 2.700-1.700 2.700-1Z" /><path d="M15 7.500a6.500 6.500 0 0 1 13 0V14c0 2 .8 3.300 2.400 4.400l4 2.700c5.400 3.700 3.200 12-3.300 12L17 32.600a2 2 0 0 1-2-2Z" /></svg></span>
           </div>
-          <button class="icon-button" id="articleClose" type="button" aria-label="Close article">
-            ×
-          </button>
+          <h2 id="me-title">Hey, It’s <strong>Victor Morgan</strong></h2>
+          <p>I’m genuinely obsessed with turning my imaginations into visuals, and I found product/software design as that place that makes me <strong>Me</strong>.</p>
+          <p>I’m currently exploring design, finding new concepts and testing solutions. I recently took my idea beyond my Figma canvas and made it into an actual product people can use. So, I guess I’m a founder. I’m building <a href="https://luzora.app" target="_blank" rel="noopener">luzora</a> and it’s wild.</p>
+          <p class="companies-label">Some of the companies I have contributed to include:</p>
+          <ul class="companies">
+            <li><button type="button" data-job="luzora" style="--bg: #ffd62c; --fg: #000">Luzora</button></li>
+            <li><button type="button" data-job="swiftwings" style="--bg: #5c0632">Swiftwings</button></li>
+            <li><button type="button" data-job="hackerx" style="--bg: #00aae5">HackerX</button></li>
+            <li><button type="button" data-job="deeproots" style="--bg: linear-gradient(90deg, #a01fb0, #0f85a0)">Deeproots</button></li>
+            <li><button type="button" data-job="second-wallet" style="--bg: #2467b3">Second wallet</button></li>
+            <li><button type="button" data-job="pharmachain" style="--bg: #1e88ff">Pharmachain</button></li>
+            <li><button type="button" data-job="mufasa" style="--bg: #ff8f1f">Mufasa</button></li>
+            <li><button type="button" data-job="almost-broke" style="--bg: #e4e6e7; --fg: #59646a">Almost broke</button></li>
+          </ul>
+        </div>
+        <a class="pager pager-down" href="#services" aria-label="Go to Services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6" /></svg></a>
+      </section>
+
+      <section class="part offer" id="services" aria-label="Services">
+        <a class="pager pager-up" href="#me" aria-label="Back to Me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.500 6-6 6 6" /></svg></a>
+      <header class="offer-head">
+        <h2>What I can do for you</h2>
+        <p>Pick a service to see what you get and the work behind it.</p>
+      </header>
+      <div class="services">
+        <details class="service" name="service" data-service="apps" open>
+          <summary><h3>Apps and SaaS products</h3></summary>
+          <div class="panel">
+            <div class="pile"><span class="shot"><img src="./site/services/apps-luzora.webp" alt="Luzora task dashboard" loading="lazy" /></span><span class="shot"><img src="./site/services/apps-second-wallet.webp" alt="Second Wallet loan dashboard" loading="lazy" /></span><span class="shot"><img src="./site/services/apps-swiftwings.webp" alt="Swiftwings jet booking dashboard" loading="lazy" /></span></div>
+            <p class="what">I design web apps, mobile apps and dashboards from the first idea to screens your developers can build.</p>
+            <ul class="gets"><li>User flows and wireframes</li><li>Final screens for web and mobile</li><li>Clickable prototypes</li><li>Files ready for your developers</li></ul>
+            <p class="proof"><strong>Past work:</strong> Luzora’s task platform, Second Wallet’s loan management system, Swiftwings’ private jet booking and Pharmachain’s medicine delivery.</p>
+            <a class="btn btn-dark" href="#contact" data-ask="apps">Ask me about this</a>
+          </div>
+        </details>
+        <details class="service" name="service" data-service="websites">
+          <summary><h3>Websites and landing pages</h3></summary>
+          <div class="panel">
+            <div class="pile"><span class="shot"><img src="./site/thumbs/bloomly-hero-section.webp" alt="Bloomly website" loading="lazy" /></span><span class="shot"><img src="./site/thumbs/flowpilot-landing-page.webp" alt="Flowpilot landing page" loading="lazy" /></span><span class="shot"><img src="./site/thumbs/bambu-landing-page.webp" alt="Bambu landing page" loading="lazy" /></span></div>
+            <p class="what">I design pages that say what you do quickly and lead people to the next step.</p>
+            <ul class="gets"><li>Page structure and message</li><li>Responsive design for every screen</li><li>Landing pages for launches</li><li>Design that is easy to read and use</li></ul>
+            <p class="proof"><strong>Past work:</strong> Zeit Protocol’s landing page and Deeproots’ websites, plus concepts like Bloomly, Flowpilot and Bambu.</p>
+            <a class="btn btn-dark" href="#contact" data-ask="websites">Ask me about this</a>
+          </div>
+        </details>
+        <details class="service" name="service" data-service="ai">
+          <summary><h3>Web solutions built with AI</h3></summary>
+          <div class="panel">
+            <div class="pile"><span class="shot"><img src="./site/services/luzora-hero.webp" alt="Luzora website" loading="lazy" /></span><span class="shot"><img src="./site/services/apps-luzora.webp" alt="Luzora task dashboard" loading="lazy" /></span><span class="shot"><img src="./site/services/luzora-extension-close.webp" alt="Luzora browser extension" loading="lazy" /></span></div>
+            <p class="what">I don’t stop at the design. I use AI-assisted development to turn it into working software people can use.</p>
+            <ul class="gets"><li>Working websites and web apps</li><li>Browser extensions</li><li>AI assistants connected to your product</li><li>Your design system carried into code</li></ul>
+            <p class="proof"><strong>Example:</strong> I designed and built Luzora this way: a task and routine platform with a web app and a browser extension.</p>
+            <a class="btn btn-dark" href="#contact" data-ask="ai">Ask me about this</a>
+          </div>
+        </details>
+        <details class="service" name="service" data-service="web3">
+          <summary><h3>Web3 and blockchain products</h3></summary>
+          <div class="panel">
+            <div class="pile"><span class="shot"><img src="./site/thumbs/crypto-wallet-design.webp" alt="Crypto wallet app" loading="lazy" /></span><span class="shot"><img src="./site/thumbs/edulaunchbox-case-study.webp" alt="EduLaunchBox token migration" loading="lazy" /></span><span class="shot"><img src="./site/thumbs/airdrop-reward.webp" alt="Airdrop reward dashboard" loading="lazy" /></span></div>
+            <p class="what">I make wallets, exchanges and dApps feel simple, even for people who are new to crypto.</p>
+            <ul class="gets"><li>Wallets and token swaps</li><li>Exchange and trading screens</li><li>Staking, governance and NFT pages</li><li>Token migration tools</li></ul>
+            <p class="proof"><strong>Past work:</strong> Zeit Protocol’s exchange, EduLaunchBox’s token migration tool and Puppylove Coin’s staking dashboard.</p>
+            <a class="btn btn-dark" href="#contact" data-ask="web3">Ask me about this</a>
+          </div>
+        </details>
+        <details class="service" name="service" data-service="systems">
+          <summary><h3>Design systems</h3></summary>
+          <div class="panel">
+            <div class="pile"><span class="shot"><img src="./site/thumbs/button-single-figma-properties.webp" alt="Button component settings in Figma" loading="lazy" /></span><span class="shot"><img src="./site/thumbs/button-component.webp" alt="Button component library" loading="lazy" /></span><span class="shot"><img src="./site/thumbs/isometric-icons.webp" alt="Icon set" loading="lazy" /></span></div>
+            <p class="what">I build one set of parts your whole team can use, so the product stays consistent as it grows.</p>
+            <ul class="gets"><li>Colours, type and spacing</li><li>Reusable components and states</li><li>Figma libraries</li><li>Handoff notes and developer support</li></ul>
+            <p class="proof"><strong>Past work:</strong> Reusable components for Swiftwings and complete systems for EduLaunchBox, Puppylove Coin and Luzora.</p>
+            <a class="btn btn-dark" href="#contact" data-ask="systems">Ask me about this</a>
+          </div>
+        </details>
+        <details class="service" name="service" data-service="brand">
+          <summary><h3>Branding and logos</h3></summary>
+          <div class="panel">
+            <div class="pile"><span class="shot"><img src="./site/services/luzora-brand-connect.webp" alt="Luzora poster" loading="lazy" /></span><span class="shot"><img src="./site/services/luzora-brand-banner.webp" alt="Luzora banner" loading="lazy" /></span><span class="shot"><img src="./site/services/luzora-brand-checkins.webp" alt="Luzora daily check-in poster" loading="lazy" /></span></div>
+            <p class="what">I give your product a look people remember, then carry it into every screen and post.</p>
+            <ul class="gets"><li>Logo design</li><li>Colours and typography</li><li>Brand guide</li><li>Launch and social media designs</li></ul>
+            <p class="proof"><strong>Past work:</strong> Brand identities for Zeit Protocol, EduLaunchBox, HackerX and my own product, Luzora.</p>
+            <a class="btn btn-dark" href="#contact" data-ask="brand">Ask me about this</a>
+          </div>
+        </details>
+        <details class="service" name="service" data-service="research">
+          <summary><h3>User research and testing</h3></summary>
+          <div class="panel">
+            <div class="pile"><span class="shot"><img src="./site/thumbs/redesign-reactions.webp" alt="Before and after redesign of a review section" loading="lazy" /></span><span class="shot"><img src="./site/thumbs/token-migration.webp" alt="Token migration tool" loading="lazy" /></span><span class="shot"><img src="./site/thumbs/reeemote-profile-page-design.webp" alt="Profile page design" loading="lazy" /></span></div>
+            <p class="what">I find out what people need and where they get stuck, before you spend money building.</p>
+            <ul class="gets"><li>Competitor and market research</li><li>User flows and information structure</li><li>Usability testing</li><li>Redesigns based on what we learn</li></ul>
+            <p class="proof"><strong>Past work:</strong> Research on exchanges for Zeit Protocol, on token migration for EduLaunchBox and user testing for HackerX.</p>
+            <a class="btn btn-dark" href="#contact" data-ask="research">Ask me about this</a>
+          </div>
+        </details>
+        <p class="other">Need something else? <a href="#contact" data-ask="other">Tell me what you’re building</a></p>
+      </div>
+        <a class="pager pager-down" href="#insights" aria-label="Go to Insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6" /></svg></a>
+      </section>
+
+      <section class="part writing" id="insights" aria-label="Insights">
+        <a class="pager pager-up" href="#services" aria-label="Back to Services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.500 6-6 6 6" /></svg></a>
+      <div class="desk" id="desk">
+        <header class="desk-head">
+          <h2>Insights</h2>
+          <p>A catalogue of my writings, notes, and product thinking.</p>
         </header>
+        <div id="pieces"></div>
+      </div>
 
-        <div class="article-modal-scroll">
-          <div class="article-meta">
-            <span id="articleDate"></span>
-            <span id="articleCategory"></span>
-          </div>
-          <p class="article-preface" id="articlePreface"></p>
-          <div class="article-body" id="articleBody"></div>
+      <article class="reader" id="reader" hidden>
+        <div class="reader-back"><a class="btn btn-light" href="#insights" data-back>All insights</a></div>
+        <header class="reader-head" id="reader-head"></header>
+        <div class="reader-body" id="reader-body"></div>
+        <div class="reader-end">
+          <a class="btn btn-dark" href="#contact">Contact me</a>
+          <a class="btn btn-light" href="#insights" data-back>All insights</a>
         </div>
       </article>
+        <a class="pager pager-down" href="#contact" aria-label="Go to Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6" /></svg></a>
+      </section>
+
+      <section class="part table" id="contact" aria-label="Contact">
+        <a class="pager pager-up" href="#insights" aria-label="Back to Insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.500 6-6 6 6" /></svg></a>
+      <div class="scatter" aria-hidden="true">
+          <div class="scrap" data-depth="60" style="--left: 15%; --top: 20%; --w: 430px; --r: -7deg; --delay: 0ms"><span><img src="./site/thumbs/pharmachain-medicine-access-and-delivery.webp" width="1000" height="574" alt="" loading="lazy" /></span></div>
+          <div class="scrap" data-depth="95" style="--left: 84%; --top: 70%; --w: 360px; --r: 7deg; --delay: 240ms"><span><img src="./site/thumbs/vectra-futuristic-vehicle-control-app-concept.webp" width="1000" height="1024" alt="" loading="lazy" /></span></div>
+          <div class="scrap" data-depth="50" style="--left: 83%; --top: 19%; --w: 400px; --r: 6deg; --delay: 120ms"><span><img src="./site/thumbs/bloomly-hero-section.webp" width="1000" height="650" alt="" loading="lazy" /></span></div>
+          <div class="scrap" data-depth="80" style="--left: 16%; --top: 78%; --w: 420px; --r: 5deg; --delay: 330ms"><span><img src="./site/thumbs/swiftwings-case-study.webp" width="1000" height="720" alt="" loading="lazy" /></span></div>
+          <div class="scrap" data-depth="35" style="--left: 50%; --top: 99%; --w: 440px; --r: -3deg; --delay: 190ms"><span><img src="./site/thumbs/founders-dashboard.webp" width="1000" height="668" alt="" loading="lazy" /></span></div>
+          <div class="scrap" data-depth="30" style="--left: 49%; --top: 0%; --w: 420px; --r: 2deg; --delay: 60ms"><span><img src="./site/thumbs/second-wallet-advanced-loan-management-system.webp" width="1000" height="666" alt="" loading="lazy" /></span></div>
+      </div>
+
+      <div class="letter-wrap">
+        <div id="letter-wrap">
+          <form class="letter" id="letter">
+            <h2>Hi Victor,</h2>
+            <p class="line">I’m <input class="blank" id="letter-name" type="text" size="9" placeholder="your name" aria-label="Your name" autocomplete="name" maxlength="60" /></p>
+            <p class="line">and I’d like your help with</p>
+            <div class="needs" id="letter-needs" role="group" aria-label="What you need help with. Pick one or more.">
+              <button class="need" type="button" aria-pressed="false" data-need="apps">an app</button>
+              <button class="need" type="button" aria-pressed="false" data-need="websites">a website</button>
+              <button class="need" type="button" aria-pressed="false" data-need="ai">a build with AI</button>
+              <button class="need" type="button" aria-pressed="false" data-need="web3">a Web3 product</button>
+              <button class="need" type="button" aria-pressed="false" data-need="systems">a design system</button>
+              <button class="need" type="button" aria-pressed="false" data-need="brand">branding</button>
+              <button class="need" type="button" aria-pressed="false" data-need="research">user research</button>
+              <button class="need" type="button" aria-pressed="false" data-need="other">something else</button>
+            </div>
+            <textarea class="details" id="letter-details" aria-label="Your message" placeholder="Tell me about it: who it’s for, what it should do, and when you need it." maxlength="1500"></textarea>
+            <div class="letter-foot">
+              <div class="channels" role="radiogroup" aria-label="Where to send it">
+                <span class="channel-dot" id="channel-dot" aria-hidden="true"></span>
+                <button class="channel" type="button" role="radio" aria-checked="false" aria-label="WhatsApp" title="WhatsApp" data-channel="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="line-art" d="M3.300 20.700l1.300-4.500a8.700 8.700 0 1 1 3.300 3.200Z" /><path d="M9.300 7.300c.3 0 .5.1.6.4l.8 1.800c.1.3 0 .5-.1.7l-.7.8c.7 1.300 1.700 2.200 3 2.800l.9-1c.2-.2.4-.3.7-.2l1.800.9c.3.1.4.3.4.6-.1 1.500-1.200 2.300-2.500 2.300-3.100-.2-6.700-3.400-6.900-6.700 0-1.300.8-2.300 2-2.400Z" /></svg></button>
+                <button class="channel" type="button" role="radio" aria-checked="false" aria-label="Email" title="Email" data-channel="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="line-art" x="2.800" y="5" width="18.400" height="14" rx="3.500" /><path class="line-art" d="m6.500 9.300 5.500 4 5.500-4" /></svg></button>
+                <button class="channel" type="button" role="radio" aria-checked="false" aria-label="Telegram" title="Telegram" data-channel="telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.900 4.500 18.900 19c-.2 1-.9 1.300-1.700.8l-4.700-3.500-2.300 2.200c-.3.3-.5.5-1 .5l.4-4.800 8.700-7.900c.4-.3-.1-.5-.6-.2L6.900 12.900l-4.600-1.500c-1-.3-1-1 .2-1.500l18-7c.900-.3 1.600.2 1.400 1.600Z" /></svg></button>
+                <button class="channel" type="button" role="radio" aria-checked="false" aria-label="Instagram" title="Instagram" data-channel="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="line-art" x="3.200" y="3.200" width="17.600" height="17.600" rx="5.200" /><circle class="line-art" cx="12" cy="12" r="4.100" /><circle cx="17" cy="7" r="1.300" /></svg></button>
+                <button class="channel" type="button" role="radio" aria-checked="false" aria-label="X" title="X" data-channel="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.700 3h3.300l-7.200 8.200L22.300 21h-6.600l-5.200-6.700L4.600 21H1.300l7.700-8.800L.9 3h6.800l4.700 6.100Zm-1.200 16.100h1.800L6.600 4.800h-2Z" /></svg></button>
+                <button class="channel" type="button" role="radio" aria-checked="false" aria-label="LinkedIn" title="LinkedIn" data-channel="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.200a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400ZM3.100 9.200h3.800V21H3.100Zm6.200 0H13v1.600c.6-1.100 1.900-1.900 3.700-1.900 3.500 0 4.300 2.300 4.300 5.300V21h-3.800v-6c0-1.500-.2-2.900-1.900-2.900-1.800 0-2.200 1.400-2.200 2.800V21H9.300Z" /></svg></button>
+              </div>
+              <button class="btn btn-dark send" id="send" type="submit">Open WhatsApp</button>
+            </div>
+            <p class="letter-note" id="letter-note" role="status"></p>
+          </form>
+        </div>
+        <p class="call"><a class="btn btn-light" href="https://cal.com/vmorgan/30min" target="_blank" rel="noopener">Book a 30 minute call</a></p>
+      </div>
+      </section>
+    </main>
+
+    <nav class="outline" id="outline" aria-label="Parts of this article" hidden></nav>
+    <dialog class="search" id="search" aria-label="Search designs">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.600 2.400a8.200 8.200 0 1 0 4.900 14.770l3.660 3.660a1.650 1.650 0 0 0 2.330-2.330l-3.660-3.660A8.200 8.200 0 0 0 10.600 2.400Zm0 3.200a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" /></svg>
+        <input id="search-input" type="search" placeholder="Search designs" aria-label="Search designs" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+        <button class="search-close" id="search-close" type="button">Close</button>
+      </div>
+      <p class="search-status" id="search-status" role="status"></p>
+      <ul class="search-results" id="search-results"></ul>
     </dialog>
-
-    <dialog class="design-preview-modal" id="designPreviewModal">
-      <button class="design-preview-nav design-preview-nav-prev" id="designPreviewPrev" type="button" aria-label="Previous design">
-        ‹
-      </button>
-      <button class="design-preview-nav design-preview-nav-next" id="designPreviewNext" type="button" aria-label="Next design">
-        ›
-      </button>
-      <article class="design-preview-card">
-        <header class="design-preview-head">
-          <div>
-            <h2 id="designPreviewTitle"></h2>
-            <p id="designPreviewDescription"></p>
-          </div>
-          <button class="icon-button" id="designPreviewClose" type="button" aria-label="Close design preview">
-            ×
-          </button>
-        </header>
-        <div class="design-preview-visual" id="designPreviewVisual"></div>
-        <div class="design-preview-share" id="designPreviewShare" hidden>
-          <p>Share your thoughts ....</p>
-          <div class="design-preview-actions">
-            <a class="button button-secondary" id="designPreviewX" href="" target="_blank" rel="noreferrer" hidden>View in X</a>
-          </div>
-        </div>
-      </article>
-    </dialog>
-
-    <dialog class="service-order-modal book-call-modal" id="bookCallModal">
-      <form
-        class="modal-card service-order-card"
-        id="bookCallForm"
-        name="book-call-lead"
-        method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-      >
-        <input type="hidden" name="form-name" value="book-call-lead" />
-        <input type="hidden" id="bookCallServiceName" name="service_name" value="" />
-        <input type="hidden" id="bookCallSubmittedAt" name="submitted_at" value="" />
-        <p class="hidden-field">
-          <label>Do not fill this out if you are human: <input name="bot-field" /></label>
-        </p>
-
-        <div class="modal-head">
-          <div>
-            <p class="eyebrow" id="book-call-label">Book a call</p>
-            <h2 id="bookCallTitle">Book a call</h2>
-          </div>
-          <button class="icon-button" id="bookCallClose" type="button" aria-label="Close book call form">
-            ×
-          </button>
-        </div>
-
-        <div class="service-order-fields">
-          <label class="field">
-            <span>Name</span>
-            <input
-              class="text-input"
-              id="bookCallName"
-              name="name"
-              type="text"
-              placeholder="Your name"
-              required
-            />
-          </label>
-          <label class="field">
-            <span>Email address</span>
-            <input
-              class="text-input"
-              id="bookCallEmail"
-              name="email"
-              type="email"
-              placeholder="you@example.com"
-              required
-            />
-          </label>
-        </div>
-
-        <p class="service-order-note">
-          Enter your email first, then you will be redirected to book a Google Meet call.
-        </p>
-
-        <div class="service-order-actions">
-          <button class="button" type="submit">Submit and book call</button>
-        </div>
-        <div class="service-submit-success" id="bookCallSuccess" hidden>
-          <span class="success-pill">Submitted</span>
-          <h2>Check the Cal.com tab to finish booking.</h2>
-          <p>
-            Your details have been submitted. Make sure you set up the call in the page that opened.
-            Looking forward to what we will build.
-          </p>
-          <button class="button button-secondary" type="button" data-close-success="book-call">Back to site</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog class="service-order-modal" id="serviceOrderModal">
-      <form
-        class="modal-card service-order-card"
-        id="serviceOrderForm"
-        name="service-order"
-        method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-      >
-        <input type="hidden" name="form-name" value="service-order" />
-        <input type="hidden" id="serviceOrderServiceName" name="service_name" value="" />
-        <input type="hidden" id="serviceOrderSubmittedAt" name="submitted_at" value="" />
-        <p class="hidden-field">
-          <label>Do not fill this out if you are human: <input name="bot-field" /></label>
-        </p>
-        <div class="modal-head">
-          <div>
-            <p class="eyebrow" id="order-service">Order service</p>
-            <h2 id="serviceOrderTitle">Order service</h2>
-          </div>
-          <button class="icon-button" id="serviceOrderClose" type="button" aria-label="Close order form">
-            ×
-          </button>
-        </div>
-
-        <div class="service-order-fields">
-          <label class="field">
-            <span>Name</span>
-            <input class="text-input" id="orderName" name="name" type="text" required />
-          </label>
-          <label class="field">
-            <span>Email address</span>
-            <input class="text-input" id="orderEmail" name="email" type="email" required />
-          </label>
-          <label class="field">
-            <span>Short project brief</span>
-            <textarea
-              class="text-area"
-              id="orderBrief"
-              name="brief"
-              rows="5"
-              placeholder="Tell me what you want designed, the audience, and the goal."
-              required
-            ></textarea>
-          </label>
-          <label class="field">
-            <span>Timeline for delivery</span>
-            <select id="orderTimeline" name="timeline" required>
-              <option value="">Select timeline</option>
-              <option value="3-5 days">3-5 days</option>
-              <option value="1-2 weeks">1-2 weeks</option>
-              <option value="2-4 weeks">2-4 weeks</option>
-              <option value="3 months">3 months</option>
-              <option value="1 year">1 year</option>
-              <option value="Flexible">Flexible</option>
-            </select>
-          </label>
-        </div>
-
-        <p class="service-order-note">
-          Once you submit, you will be automatically redirected to book a Google Meet call.
-        </p>
-
-        <div class="service-order-actions">
-          <button class="button" type="submit">Submit and book a call</button>
-        </div>
-        <div class="service-submit-success" id="serviceOrderSuccess" hidden>
-          <span class="success-pill">Order submitted</span>
-          <h2>Your service request is in.</h2>
-          <p>
-            I have received your details. Make sure you set up the call in the Cal.com page that opened
-            so we can talk through the next steps. Looking forward to what we will build.
-          </p>
-          <button class="button button-secondary" type="button" data-close-success="service-order">Back to site</button>
-        </div>
-      </form>
-    </dialog>
-
+    <script src="./site/projects.js"></script>
+    <script src="./site/nav.js"></script>
+    <script src="./js/case-studies-data.js"></script>
     <script src="./js/explorations-data.js"></script>
-    <script src="./js/featured-case-studies.js"></script>
+    <script src="./site/reader.js"></script>
+    <script src="./site/design-view.js"></script>
+    <script src="./site/script.js"></script>
+    <script src="./site/search.js"></script>
     <script src="./js/insights.js"></script>
-    <script src="./js/script.js"></script>
-    <script src="./js/image-lightbox.js"></script>
-    <script src="./js/smooth-page-scroll.js" defer></script>
-    <script src="./js/scroll-reveal.js" defer></script>
-    <script src="./js/active-nav.js" defer></script>
+    <script src="./site/insights.js"></script>
+    <script src="./site/services.js"></script>
+    <script src="./site/contact.js"></script>
+    <script src="./site/me.js"></script>
+    <script src="./site/jobs.js"></script>
   </body>
 </html>

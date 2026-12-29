@@ -1,0 +1,28 @@
+/* Brings the designs page into the new look: same grey, white frames and type as the home page. */
+:root { --font-sans: Inter, system-ui, sans-serif; --bg: #f7f7f7; --panel: #fff; --panel-muted: #ecedee; --ink: #1a1d21; --ink-soft: #61696e; --accent: #1a1d21; --anchor-offset: 52px; }
+body.designs-page { padding-bottom: 80px; background: #f7f7f7; }
+body.designs-page::before { display: none; }
+.designs-page .page-shell { width: auto; max-width: 1240px; margin: 52px auto; padding: 0 148px; box-sizing: content-box; }
+.designs-page .designs-shell { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.designs-page .designs-title { font: 400 48px/56px "DM Sans", Inter, sans-serif; letter-spacing: -0.03em; }
+@media (max-width: 760px) {
+  .designs-page .page-shell { margin: 88px 0 0; padding: 0 16px 90px; }
+  .designs-page .designs-title { font-size: 34px; line-height: 40px; }
+}
+
+/* One left edge, white cards, and the same tags as the home page */
+.designs-page .eyebrow { display: none; }
+.designs-page .designs-head { display: block; padding: 0; text-align: left; }
+.designs-page .designs-title { max-width: 760px; margin: 0; text-align: left; text-wrap: balance; }
+.designs-page .designs-subhead { display: block; padding: 0; }
+.designs-page .designs-subhead h3 { margin: 0; font: 400 26px/32px "DM Sans", Inter, sans-serif; letter-spacing: -0.02em; }
+.designs-page .masonry-card { border: 0; background: none; box-shadow: none; }
+.designs-page .masonry-card h3 { padding: 0 8px; }
+.designs-page .case-study-card { border: 0; border-radius: 32px; background: #fff; box-shadow: 0 16px 36px rgba(59, 76, 86, 0.1); }
+.designs-page .project-visual, .designs-page .masonry-visual { border: 0; border-radius: 24px; background: #ecedee; }
+.designs-page .project-visual::before, .designs-page .project-visual::after, .designs-page .masonry-visual::before, .designs-page .masonry-visual::after { display: none; }
+.designs-page .blog-tag { border: 0; background: linear-gradient(90deg, #efd6d7, #fbe6e6); color: #b70505; }
+.designs-page .tags span { border: 0; background: #f1f2f3; color: #59646a; }
+
+/* Cards still rise into place, but quickly, and only the ones arriving take up graphics memory. */
+.has-scroll-reveal .designs-page .scroll-reveal { --reveal-distance: 28px; will-change: auto; transition-duration: 420ms; }

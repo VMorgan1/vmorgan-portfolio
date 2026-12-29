@@ -1,0 +1,58 @@
+/* Insights: article cards lying on the desk. Opening one grows its picture into the reading page. */
+.desk { padding: 100px 148px 130px; text-align: center; }
+.desk-head h2 { color: #000; font: 400 48px/56px var(--display); letter-spacing: -0.03em; }
+.desk-head p { margin-top: 8px; color: var(--soft); font-size: 18px; line-height: 26px; }
+
+/* One card is one article. */
+#pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 130px 28px; max-width: 1240px; margin: 128px auto 0; perspective: 1600px; }
+.piece { flex: 1 1 290px; max-width: 390px; min-width: 0; position: relative; display: flex; border-radius: 36px; text-align: left; transform: translateY(var(--y, 0px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotate(var(--r, 0deg)); transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.piece-card { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 10px 10px 24px; border-radius: 36px; background: #fff; box-shadow: 0 22px 50px rgba(45, 60, 70, 0.14), 0 4px 12px rgba(45, 60, 70, 0.05); transition: box-shadow 420ms ease; }
+/* The other images: a corner shows at rest, the whole picture pops out when you point at the card. */
+.piece-pop { position: absolute; left: 50%; top: 0; width: 56%; padding: 5px; border-radius: 22px; background: #fff; box-shadow: 0 14px 34px rgba(45, 60, 70, 0.18); transform: translate(calc(-50% + var(--px)), var(--py)) rotate(var(--pr)); transition: transform 560ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.piece-pop img { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 17px; object-fit: cover; object-position: left top; background: #ecedee; }
+.piece-pop:nth-child(1) { --px: -34%; --py: -18px; --pr: -5deg; }
+.piece-pop:nth-child(2) { --px: 34%; --py: -20px; --pr: 5deg; transition-delay: 50ms; }
+.piece-pop:nth-child(3) { --px: 0%; --py: -26px; --pr: 1deg; transition-delay: 100ms; }
+.piece:is(:hover, :focus-visible) .piece-pop:nth-child(1) { --px: -52%; --py: -88px; --pr: -13deg; }
+.piece:is(:hover, :focus-visible) .piece-pop:nth-child(2) { --px: 52%; --py: -92px; --pr: 12deg; }
+.piece:is(:hover, :focus-visible) .piece-pop:nth-child(3) { --px: 0%; --py: -118px; --pr: -2deg; }
+.piece:nth-child(3n + 1) { --r: -1.6deg; --y: 10px; }
+.piece:nth-child(3n + 2) { --r: 1deg; --y: -8px; }
+.piece:nth-child(3n) { --r: 1.8deg; --y: 16px; }
+.piece:hover, .piece:focus-visible { --r: 0deg; --y: 0px; z-index: 2; }
+.piece:hover .piece-card, .piece:focus-visible .piece-card { box-shadow: 0 44px 84px rgba(45, 60, 70, 0.22), 0 8px 18px rgba(45, 60, 70, 0.07); }
+.piece-cover { display: block; overflow: hidden; border-radius: 26px; background: #ecedee; }
+.piece-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+.piece-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 20px 14px 0; }
+.piece-copy h3 { margin-top: 14px; color: #000; font: 400 26px/31px var(--display); letter-spacing: -0.025em; text-wrap: balance; }
+.piece-copy p { margin: 10px 0 22px; color: var(--soft); font-size: 15px; line-height: 23px; }
+.piece-copy .btn { margin-top: auto; }
+.piece:hover .btn { transform: translateY(-2px); }
+
+/* The cards land from eye view, one after another. */
+@keyframes land { from { opacity: 0; scale: 2.1; } 45% { opacity: 1; } to { opacity: 1; scale: 1; } }
+.is-landing .piece { animation: land 900ms cubic-bezier(0.3, 0.9, 0.3, 1) both; }
+.is-landing .piece:nth-child(3n + 1) { animation-delay: 320ms; }
+.is-landing .piece:nth-child(3n + 2) { animation-delay: 80ms; }
+.is-landing .piece:nth-child(3n) { animation-delay: 540ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-landing .piece { animation: none; }
+}
+@media (hover: none) {
+  .piece.is-popped .piece-pop:nth-child(1) { --px: -46%; --py: -84px; --pr: -11deg; }
+  .piece.is-popped .piece-pop:nth-child(2) { --px: 46%; --py: -88px; --pr: 10deg; }
+  .piece.is-popped .piece-pop:nth-child(3) { --py: -112px; }
+}
+@media (max-width: 760px) {
+  .desk { padding: 72px 16px; }
+  .desk-head h2 { font-size: 40px; line-height: 46px; }
+  .desk-head p { max-width: 280px; margin-inline: auto; font-size: 17px; }
+  #pieces { gap: 120px; margin-top: 118px; }
+  .piece:nth-child(n) { --r: 0deg; --y: 0px; }
+  .piece-card { padding: 8px 8px 22px; border-radius: 30px; }
+  .piece:is(:hover, :focus-visible, .is-popped) .piece-pop:nth-child(1) { --px: -34%; --py: -70px; --pr: -9deg; }
+  .piece:is(:hover, :focus-visible, .is-popped) .piece-pop:nth-child(2) { --px: 34%; --py: -72px; --pr: 8deg; }
+  .piece:is(:hover, :focus-visible, .is-popped) .piece-pop:nth-child(3) { --py: -90px; }
+  .piece-cover { border-radius: 23px; }
+}

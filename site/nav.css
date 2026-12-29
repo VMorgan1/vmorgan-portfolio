@@ -1,0 +1,73 @@
+/* The side nav and search, shared by every page. Carries its own colours so it also works on the designs page. */
+.dock, .search {
+  --bg: #f7f7f7;
+  --ink: #1a1d21;
+  --soft: #61696e;
+  --title: #3b454c;
+  --body: Inter, system-ui, sans-serif;
+}
+/* Side menu */
+.dock { position: fixed; left: 52px; top: 50%; z-index: 10; width: 72px; padding: 8px; border: 1px solid #fff; border-radius: 36px; background: rgba(250, 251, 251, 0.72); box-shadow: 0 16px 40px rgba(59, 76, 86, 0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform: translateY(-50%); }
+.dock-item { position: relative; display: grid; place-items: center; width: 54px; height: 56px; border-radius: 28px; color: #a3a7a9; transition: background 200ms ease, color 200ms ease; }
+.dock-item svg { width: 24px; height: 24px; fill: currentColor; }
+.dock-item.is-over-dark { color: var(--ink); }
+.dock-item:hover, .dock-item.is-active { color: var(--ink); }
+/* The white circle slides between items. Without the script, the active item simply gets the same background. */
+.dock-pill { position: absolute; left: 0; top: 0; border-radius: 28px; }
+.dock-pill.is-ready, .dock:not(.has-pill) .dock-item.is-active { background: #fff; box-shadow: 0 8px 18px rgba(59, 76, 86, 0.16); }
+.dock-pill.is-moving { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.dock-item span { position: absolute; left: calc(100% + 18px); padding: 7px 12px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(-6px); transition: opacity 160ms ease, transform 160ms ease; }
+.dock-item:hover span, .dock-item:focus-visible span { opacity: 1; transform: none; }
+/* Search: the same glass pill, circle and label as the side nav, mirrored to the top right. */
+.dock-search { left: auto; right: 52px; top: 52px; transform: none; }
+.dock-search .dock-item { padding: 0; border: 0; background: none; color: var(--ink); font-family: inherit; cursor: pointer; }
+.dock-search .dock-item:hover, .dock-search .dock-item[aria-expanded="true"] { background: #fff; box-shadow: 0 8px 18px rgba(59, 76, 86, 0.16); }
+.dock-search .dock-item span { left: auto; right: calc(100% + 18px); transform: translateX(6px); }
+.dock-search .dock-item:hover span, .dock-search .dock-item:focus-visible span { transform: none; }
+.search { width: min(620px, calc(100% - 32px)); max-height: min(680px, calc(100dvh - 104px)); margin: 52px auto auto; padding: 8px; border: 1px solid #fff; border-radius: 36px; background: rgba(250, 251, 251, 0.94); box-shadow: 0 30px 80px rgba(45, 60, 70, 0.24); color: var(--ink); overflow: hidden; }
+.search[open] { display: flex; flex-direction: column; animation: search-in 220ms ease-out; }
+.search::backdrop { background: rgba(247, 247, 247, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@keyframes search-in { from { opacity: 0; scale: 0.97; } }
+.search-bar { flex: none; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 8px 0 18px; border-radius: 28px; background: #fff; box-shadow: 0 8px 18px rgba(59, 76, 86, 0.1); }
+.search-bar svg { flex: none; width: 22px; height: 22px; fill: var(--ink); }
+.search-bar input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 400 18px/24px var(--body); appearance: none; }
+.search-bar input::placeholder { color: #6b7276; }
+.search-bar input::-webkit-search-cancel-button { display: none; }
+.search-bar:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+.search-close { flex: none; height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: var(--bg); color: var(--soft); font: 600 14px/20px var(--body); cursor: pointer; }
+.search-close:hover { color: var(--ink); }
+.search-status { flex: none; padding: 18px 18px 8px; color: var(--soft); font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.search-results { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.search-results a { display: flex; align-items: center; gap: 16px; padding: 8px 10px; border-radius: 24px; }
+.search-results a:hover, .search-results a:focus-visible { background: #fff; }
+.search-results a:focus-visible { outline-offset: -2px; }
+.search-results img { flex: none; width: 76px; height: 56px; border-radius: 16px; object-fit: cover; background: #ecedee; }
+.search-title { flex: 1; min-width: 0; overflow: hidden; color: var(--title); font-size: 17px; text-overflow: ellipsis; white-space: nowrap; }
+.tag { flex: none; padding: 7px 12px 8px; border-radius: 16px; font-size: 14px; line-height: 17px; background: linear-gradient(90deg, #efd6d7, #fbe6e6); color: #b70505; }
+.tag-exploration { background: linear-gradient(90deg, #e2d9ee, #f0e9f8); color: #5e2a9c; }
+
+/* Pages fade into each other while the nav stays in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .dock { view-transition-name: dock; }
+  .dock-search { view-transition-name: dock-search; }
+}
+
+@media (max-width: 760px) {
+  .dock { left: 50%; top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; width: min(400px, calc(100% - 24px)); padding: 6px; border-radius: 28px; background: rgba(250, 251, 251, 0.9); transform: translateX(-50%); }
+  .dock-search { left: auto; right: 12px; top: calc(12px + env(safe-area-inset-top)); bottom: auto; width: auto; padding: 4px; border-radius: 28px; transform: none; }
+  .dock-search .dock-item { width: 46px; height: 46px; border-radius: 23px; }
+  .search-results a { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 6px 14px; }
+  .search-results img { grid-row: span 2; align-self: center; }
+  .search-title { align-self: end; font-size: 16px; white-space: normal; }
+  .search-results .tag { justify-self: start; align-self: start; padding: 3px 9px 4px; font-size: 12px; }
+  .search { margin-top: 12px; max-height: calc(100dvh - 24px); }
+  .dock:not(.dock-search) .dock-item { flex: 1; width: auto; min-width: 0; height: 54px; padding: 6px 0; border-radius: 22px; color: #6b7276; }
+  .dock-pill { border-radius: 22px; }
+  .dock-item svg { width: 21px; height: 21px; }
+  .dock-search .dock-item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dock:not(.dock-search) .dock-item span { position: static; padding: 0; background: none; color: inherit; font-size: 11px; opacity: 1; transform: none; }
+}
+
+/* Contact stays black on every page, so it is always easy to spot. */
+.dock:not(.dock-search) .dock-item[href$="#contact"] { color: #000; }

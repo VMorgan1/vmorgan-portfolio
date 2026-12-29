@@ -1,0 +1,64 @@
+/* The reading page, shared by insights, case studies and explorations (reader.js). */
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--soft); font-size: 14px; line-height: 20px; }
+.reader-head .facts { justify-content: center; }
+.reader { padding: 104px 200px 160px; }
+.reader-back { position: fixed; left: 52px; top: 52px; z-index: 5; }
+.reader-head { max-width: 860px; margin: 0 auto; text-align: center; }
+.reader-head h1 { margin-top: 18px; color: #000; font: 400 clamp(34px, 4.4vw, 60px)/1.08 var(--display); letter-spacing: -0.04em; text-wrap: balance; }
+.reader-head h1:focus { outline: 0; }
+.reader-head > p { max-width: 620px; margin: 20px auto 0; color: var(--soft); font-size: 20px; line-height: 30px; text-wrap: pretty; }
+.plate { display: block; width: 100%; max-width: 1000px; margin: 48px auto; padding: 10px; border: 0; border-radius: 36px; background: #fff; box-shadow: var(--shadow); cursor: zoom-in; }
+.plate img { display: block; width: 100%; height: auto; border-radius: 26px; background: #ecedee; }
+.reader-body p, .reader-body h2, .reader-body ul { max-width: 660px; margin-inline: auto; }
+.reader-body p, .reader-body li { color: #3f484e; font-size: 18px; line-height: 31px; text-wrap: pretty; }
+.reader-body p { margin-top: 24px; }
+.reader-body ul { margin-top: 24px; padding-left: 22px; }
+.reader-body h2 { margin-top: 64px; color: #000; font: 400 34px/40px var(--display); letter-spacing: -0.03em; scroll-margin-top: 104px; text-wrap: balance; }
+.reader-body p.is-opening-line { color: var(--ink); font: 400 26px/38px var(--display); letter-spacing: -0.015em; }
+.reader-body p.is-last-line { margin-top: 56px; color: #000; font: 400 34px/42px var(--display); letter-spacing: -0.03em; }
+.reader-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 64px; }
+
+/* Outline: a twin of the side nav. Each mark is a part of the article; the white one is where you are. */
+.outline { position: fixed; right: 52px; top: 50%; z-index: 9; padding: 14px 8px; border: 1px solid #fff; border-radius: 36px; background: rgba(250, 251, 251, 0.72); box-shadow: 0 16px 40px rgba(59, 76, 86, 0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform: translateY(-50%); }
+.outline a { position: relative; display: grid; place-items: center; width: 54px; height: 34px; border-radius: 17px; }
+.outline a::before { content: ""; width: 14px; height: 4px; border-radius: 2px; background: #b9bec1; transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease; }
+.outline a:hover::before { background: var(--ink); }
+.outline a[aria-current]::before { width: 32px; background: var(--ink); }
+.outline span { position: absolute; right: calc(100% + 18px); padding: 7px 12px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(6px); transition: opacity 160ms ease, transform 160ms ease; }
+.outline a:hover span, .outline a:focus-visible span { opacity: 1; transform: none; }
+
+.zoom { width: fit-content; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: none; overflow: visible; }
+.zoom::backdrop { background: rgba(247, 247, 247, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.zoom-scroll { max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); overflow: auto; padding: 8px; border-radius: 28px; background: #fff; box-shadow: 0 30px 80px rgba(45, 60, 70, 0.24); }
+.zoom img { display: block; width: auto; max-width: min(1500px, calc(100vw - 48px)); max-height: calc(100dvh - 48px); border-radius: 20px; }
+.zoom button { position: absolute; right: 20px; top: 20px; height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--ink); color: #fff; font: 600 14px/20px var(--body); cursor: pointer; }
+.reader-body h3 { max-width: 660px; margin: 44px auto 0; color: #000; font: 500 22px/30px var(--display); letter-spacing: -0.015em; }
+.reader-body h3 + p { margin-top: 10px; }
+.reader-body h2 + p { margin-top: 18px; }
+.plate.is-film { cursor: auto; }
+.plate video { display: block; width: 100%; border-radius: 26px; background: #ecedee; }
+.reader-end .btn, .reader-back .btn { border: 0; font-family: var(--body); cursor: pointer; }
+
+/* A design opened over the page you were on (design-view.js). The side nav stays on top. */
+.case { --bg: #f7f7f7; --ink: #1a1d21; --soft: #61696e; --shadow: 0 18px 40px rgba(59, 76, 86, 0.1), 0 4px 10px rgba(59, 76, 86, 0.05); --body: Inter, system-ui, sans-serif; --display: "DM Sans", Inter, system-ui, sans-serif; position: fixed; inset: 0; z-index: 9; overflow-x: clip; overflow-y: auto; background: var(--bg); color: var(--ink); font-family: var(--body); }
+.case[hidden], .outline[hidden] { display: none; }
+.has-case { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(top-page) { animation-duration: 620ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (max-width: 1100px) {
+  .outline { display: none; }
+}
+@media (max-width: 760px) {
+  .reader { padding: 20px 20px 130px; }
+  .reader-back { position: static; margin-bottom: 40px; }
+  .reader-head > p { font-size: 18px; line-height: 27px; }
+  .plate { width: calc(100% + 16px); margin: 32px -8px; padding: 5px; border-radius: 20px; }
+  .plate img { border-radius: 15px; }
+  .reader-body p, .reader-body li { font-size: 17px; line-height: 28px; }
+  .reader-body p.is-opening-line { font-size: 22px; line-height: 32px; }
+  .reader-body h2, .reader-body p.is-last-line { font-size: 28px; line-height: 34px; }
+  /* Small print in the artwork needs room, so let it scroll sideways at a readable size. */
+  .zoom img { max-width: none; max-height: calc(100dvh - 120px); }
+}

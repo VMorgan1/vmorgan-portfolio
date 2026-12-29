@@ -2617,7 +2617,7 @@ select:focus-visible {
   }
 
   .panel {
-    padding: 20px;
+    padding: 20px 8px;
     border-radius: 32px;
   }
 
@@ -2792,7 +2792,7 @@ select:focus-visible {
   .hero.panel {
     width: 100%;
     gap: 18px;
-    padding-inline: 14px;
+    padding-inline: 8px;
   }
 
   .hero-copy,

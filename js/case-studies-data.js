@@ -246,7 +246,7 @@ window.CASE_STUDIES = [
       {
         type: "paragraph",
         content:
-          "This project and its design fundamentals are private and are not open to the public. Please treat them as confidential. Thanks for reading.",
+          "Thanks for reading.",
       },
     ],
   },

@@ -654,6 +654,46 @@ input {
   font-size: 1.1rem;
 }
 
+.timeline-link {
+  text-underline-offset: 4px;
+}
+
+.timeline-link-end {
+  white-space: nowrap;
+}
+
+.timeline-link-end::after {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 6px;
+  vertical-align: -0.08em;
+  background: currentColor;
+  -webkit-mask: var(--external-icon) center / contain no-repeat;
+  mask: var(--external-icon) center / contain no-repeat;
+  --external-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3'/%3E%3C/svg%3E");
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.timeline-link:hover,
+.timeline-link:focus-visible {
+  text-decoration: underline;
+}
+
+.timeline-link:hover .timeline-link-end::after,
+.timeline-link:focus-visible .timeline-link-end::after {
+  opacity: 1;
+}
+
+/* Touch screens have no hover, so keep the icon visible */
+@media (hover: none) {
+  .timeline-link-end::after {
+    opacity: 1;
+  }
+}
+
 .timeline-logo {
   display: block;
   height: 42px;
@@ -2607,9 +2647,15 @@ select:focus-visible {
   max-width: 100%;
 }
 
+  .timeline-end {
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .timeline-logo {
-    justify-self: start;
     max-width: 120px;
+    /* Offsets the blank space inside the logo files so they align with the text */
+    margin-left: -10px;
   }
 
   .client-band {

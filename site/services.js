@@ -186,6 +186,14 @@
     });
   });
 
+  // Closed services hide their pictures from the browser's own lazy loading, so fetch them all as you get near.
+  const near = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    near.disconnect();
+    section.querySelectorAll(".shot img").forEach((image) => { image.loading = "eager"; });
+  }, { rootMargin: "100% 0px" });
+  near.observe(section);
+
   let waiting = 0;
   new ResizeObserver(() => {
     if (stage.clientWidth === sizes.width && stage.clientHeight === sizes.height) return;

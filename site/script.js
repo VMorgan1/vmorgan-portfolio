@@ -42,12 +42,15 @@ const cards = window.PROJECTS.map((project, index) => {
   const title = document.createElement("span");
   title.className = "project-title";
   title.textContent = project.title;
-  const tag = document.createElement("span");
-  tag.className = isCaseStudy ? "tag" : "tag tag-exploration";
-  tag.textContent = isCaseStudy ? "Case study" : "Exploration";
-  meta.append(title, tag);
+  meta.append(title);
+  if (isCaseStudy) { // Explorations leave this spot empty.
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "Case study";
+    meta.append(tag);
+  }
   element.append(frame, meta);
-  element.setAttribute("aria-label", `${project.title}, ${tag.textContent}`); // Its text is not drawn while it is far away.
+  element.setAttribute("aria-label", `${project.title}, ${isCaseStudy ? "Case study" : "Exploration"}`); // Its text is not drawn while it is far away.
 
   return { ...project, element, image, src: `./site/thumbs/${project.slug}.webp`, small: `./site/thumbs/small/${project.slug}.webp`, x: 0, y: 0, width: 0, height: 0, shown: null };
 });

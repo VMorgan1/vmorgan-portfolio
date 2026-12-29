@@ -6,7 +6,7 @@
   --flip: 760ms ease-in-out 3480ms;
   --drift: 5400ms cubic-bezier(0.42, 0, 0.58, 1) 1200ms;
   transition:
-    --c-page var(--drift), --c-paper var(--drift), --c-paper-low var(--drift), --c-raised var(--drift), --c-sunk var(--drift), --c-chip var(--drift),
+    --c-page var(--drift), --c-paper var(--drift), --c-frame var(--drift), --c-paper-low var(--drift), --c-raised var(--drift), --c-sunk var(--drift), --c-chip var(--drift),
     --c-chip-hover var(--drift), --c-edge var(--drift), --c-portrait var(--drift), --c-plate var(--drift), --c-button-top var(--drift), --c-button var(--drift),
     --c-red-a var(--drift), --c-red-b var(--drift), --c-purple-a var(--drift), --c-purple-b var(--drift), --c-blue-bg var(--drift), --c-rose-bg var(--drift),
     --c-gold-bg var(--drift), --c-lilac-bg var(--drift), --c-green-bg var(--drift), --c-pink-bg var(--drift), --c-teal-bg var(--drift), --c-orange-bg var(--drift),

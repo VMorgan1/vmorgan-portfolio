@@ -4,8 +4,8 @@
 /* The designs around the letter, at different depths */
 .scatter { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(transparent, #000 130px); mask-image: linear-gradient(transparent, #000 130px); } /* No hard edge under Insights. */
 .scrap { position: absolute; left: var(--left); top: var(--top); width: var(--w); transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r)); }
-.scrap span { display: block; padding: 7px; border-radius: 32px; background: var(--c-paper); box-shadow: 0 16px 36px var(--c-shade-13); }
-.scrap img { display: block; width: 100%; height: auto; border-radius: 25px; }
+.scrap span { display: block; padding: 2px; border-radius: 32px; background: var(--c-frame); box-shadow: 0 16px 36px var(--c-shade-13); }
+.scrap img { display: block; width: 100%; height: auto; border-radius: 30px; }
 
 #letter-wrap { position: relative; perspective: 1500px; }
 .letter-wrap { position: relative; z-index: 2; width: min(720px, 100%); }

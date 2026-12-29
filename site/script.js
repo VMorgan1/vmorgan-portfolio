@@ -101,7 +101,7 @@ function layOut() {
     const ratio = card.w / card.h;
     const share = reserved.includes(card) ? 1 : 0.78 + random() * 0.22;
     card.width = Math.round(ratio < 0.9 ? Math.min(column.width, 215 + random() * 80) : column.width * share);
-    card.height = Math.round((card.width - 16) / ratio + 16 + CAPTION);
+    card.height = Math.round((card.width - 4) / ratio + 4 + CAPTION);
     column.cards.push(card);
     column.height += card.height + GAP_Y;
   };

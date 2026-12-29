@@ -18,7 +18,9 @@ body.designs-page::before { display: none; }
 .designs-page .designs-subhead h3 { margin: 0; font: 400 26px/32px "DM Sans", Inter, sans-serif; letter-spacing: -0.02em; }
 .designs-page .masonry-card { border: 0; background: none; box-shadow: none; }
 .designs-page .masonry-card h3 { padding: 0 8px; color: var(--c-soft); }
-.designs-page .case-study-card { border: 0; border-radius: 32px; background: var(--c-paper); box-shadow: 0 16px 36px var(--c-shade-10); }
+.designs-page .case-study-card { padding: 6px 6px 22px; border: 0; border-radius: 32px; background: var(--c-paper); box-shadow: 0 16px 36px var(--c-shade-10); }
+.designs-page .case-study-card > :not(.project-visual) { margin-inline: 14px; }
+.designs-page .case-study-card .project-visual { border-radius: 26px; }
 .designs-page .project-visual, .designs-page .masonry-visual { border: 0; border-radius: 24px; background: var(--c-sunk); }
 .designs-page .project-visual::before, .designs-page .project-visual::after, .designs-page .masonry-visual::before, .designs-page .masonry-visual::after { display: none; }
 .designs-page .blog-tag { border: 0; background: linear-gradient(90deg, var(--c-red-a), var(--c-red-b)); color: var(--c-red); }

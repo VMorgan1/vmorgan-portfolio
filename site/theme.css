@@ -6,6 +6,7 @@
   /* Surfaces, from the page up to the parts that sit highest */
   --c-page: #f7f7f7;
   --c-paper: #fff;
+  --c-frame: #fff; /* The thin line around pictures. */
   --c-paper-low: #eef0f1;
   --c-raised: #fff;
   --c-sunk: #ecedee;
@@ -100,45 +101,46 @@
 .is-night {
   color-scheme: dark;
   /* Surfaces, from the page up to the parts that sit highest */
-  --c-page: #12161c;
-  --c-paper: #1d232b;
-  --c-paper-low: #181d24;
-  --c-raised: #343d49;
-  --c-sunk: #262d36;
-  --c-chip: #2a323c;
-  --c-chip-hover: #37414d;
-  --c-edge: #39434f;
-  --c-plate: #eef1f4;
-  --c-portrait: #46525f;
+  --c-page: #050506;
+  --c-paper: #121214;
+  --c-frame: #2b2b2f;
+  --c-paper-low: #0c0c0e;
+  --c-raised: #2c2c30;
+  --c-sunk: #1b1b1e;
+  --c-chip: #212124;
+  --c-chip-hover: #2e2e32;
+  --c-edge: #2a2a2e;
+  --c-plate: #f1f1f3;
+  --c-portrait: #3a3a3f;
   /* Writing and icons */
   --c-strong: #ffffff;
-  --c-ink: #eef1f4;
-  --c-title: #d3dae0;
-  --c-text: #c5cdd4;
-  --c-soft: #a5afb8;
-  --c-chip-ink: #b9c3cb;
-  --c-button-ink: #e3e8ec;
-  --c-hint: #a2acb5;
-  --c-hint-low: #97a2ac;
-  --c-idle: #8f9aa4;
-  --c-icon: #95a0aa;
-  --c-icon-low: #8893a0;
-  --c-rule: #5d6874;
-  --c-arrow: #dfe5ea;
-  --c-name: #eef3f7;
+  --c-ink: #f1f1f3;
+  --c-title: #d8d8dc;
+  --c-text: #c8c8cd;
+  --c-soft: #a4a4ab;
+  --c-chip-ink: #bdbdc3;
+  --c-button-ink: #e8e8eb;
+  --c-hint: #a1a1a8;
+  --c-hint-low: #96969d;
+  --c-idle: #85858c;
+  --c-icon: #96969d;
+  --c-icon-low: #8b8b92;
+  --c-rule: #5a5a61;
+  --c-arrow: #e6e6ea;
+  --c-name: #f4f4f6;
   --c-link: #a3cdf5;
   --c-focus: #7fb6ff;
   /* Dark buttons and labels turn light at night, so they still stand out */
   --c-button-top: #ffffff;
-  --c-button: #dbe1e7;
-  --c-on-ink: #12161c;
+  --c-button: #dcdce0;
+  --c-on-ink: #0a0a0b;
   /* Tags and coloured answers */
   --c-red: #ff9a93;
-  --c-red-a: #4b2226;
-  --c-red-b: #3a1e22;
+  --c-red-a: #451a1e;
+  --c-red-b: #30141a;
   --c-purple: #d0b5f9;
-  --c-purple-a: #3d2f58;
-  --c-purple-b: #302746;
+  --c-purple-a: #35264f;
+  --c-purple-b: #271d3b;
   --c-blue-bg: #1d3a63;
   --c-blue-ink: #a9cdff;
   --c-rose-bg: #5a2529;
@@ -155,22 +157,22 @@
   --c-orange-ink: #ffbd94;
   /* Company tags on Me that would get lost in the dark */
   --c-tag-maroon: #8f1753;
-  --c-tag-grey: #36404b;
-  --c-tag-grey-ink: #d3dae0;
+  --c-tag-grey: #323237;
+  --c-tag-grey-ink: #d8d8dc;
   /* Glass menus */
-  --c-glass-72: rgba(34, 41, 50, 0.76);
-  --c-glass-90: rgba(34, 41, 50, 0.92);
-  --c-glass-94: rgba(34, 41, 50, 0.95);
+  --c-glass-72: rgba(24, 24, 27, 0.76);
+  --c-glass-90: rgba(24, 24, 27, 0.92);
+  --c-glass-94: rgba(24, 24, 27, 0.95);
   /* The page colour, see-through: soft edges and the veil behind pop-ups */
-  --c-haze-0: rgba(18, 22, 28, 0);
-  --c-haze-10: rgba(18, 22, 28, 0.1);
-  --c-haze-32: rgba(18, 22, 28, 0.32);
-  --c-haze-60: rgba(18, 22, 28, 0.6);
-  --c-haze-79: rgba(18, 22, 28, 0.79);
-  --c-haze-86: rgba(18, 22, 28, 0.86);
-  --c-haze-91: rgba(18, 22, 28, 0.91);
-  --c-haze-98: rgba(18, 22, 28, 0.975);
-  --c-haze-100: rgba(18, 22, 28, 1);
+  --c-haze-0: rgba(5, 5, 6, 0);
+  --c-haze-10: rgba(5, 5, 6, 0.1);
+  --c-haze-32: rgba(5, 5, 6, 0.32);
+  --c-haze-60: rgba(5, 5, 6, 0.6);
+  --c-haze-79: rgba(5, 5, 6, 0.79);
+  --c-haze-86: rgba(5, 5, 6, 0.86);
+  --c-haze-91: rgba(5, 5, 6, 0.91);
+  --c-haze-98: rgba(5, 5, 6, 0.975);
+  --c-haze-100: rgba(5, 5, 6, 1);
   /* Shadows: soft blue-grey by day, deeper black at night */
   --c-shade-05: rgba(0, 0, 0, 0.13);
   --c-shade-10: rgba(0, 0, 0, 0.26);
@@ -194,6 +196,7 @@
 
 /* Registering the colours lets the browser move smoothly from one to the other at nightfall. */
 @property --c-page { syntax: "<color>"; inherits: true; initial-value: #f7f7f7; }
+@property --c-frame { syntax: "<color>"; inherits: true; initial-value: #fff; }
 @property --c-paper { syntax: "<color>"; inherits: true; initial-value: #fff; }
 @property --c-paper-low { syntax: "<color>"; inherits: true; initial-value: #eef0f1; }
 @property --c-raised { syntax: "<color>"; inherits: true; initial-value: #fff; }

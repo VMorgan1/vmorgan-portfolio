@@ -29,7 +29,7 @@
 
   function paint(night) {
     root.classList.toggle("is-night", night);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", night ? "#12161c" : "#f7f7f7");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", night ? "#050506" : "#f7f7f7");
     window.dispatchEvent(new Event("skychange"));
   }
 

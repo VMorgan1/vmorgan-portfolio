@@ -37,8 +37,8 @@ main { overflow-x: clip; } /* Cards past the sides never widen the page. */
 .project { position: absolute; left: 0; top: 0; width: var(--w); }
 .project.is-near { will-change: transform; } /* Only designs near the screen take up graphics memory. */
 @media (min-width: 761px) { .project:not(.is-near) > * { content-visibility: hidden; } } /* The rest are not drawn at all. */
-.project-frame { display: block; padding: 8px; border-radius: 32px; background: var(--c-paper); box-shadow: var(--shadow); transition: transform 260ms ease, box-shadow 260ms ease; }
-.project-frame img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); border-radius: 24px; object-fit: cover; background: var(--c-sunk); pointer-events: none; }
+.project-frame { display: block; padding: 2px; border-radius: 32px; background: var(--c-frame); box-shadow: var(--shadow); transition: transform 260ms ease, box-shadow 260ms ease; }
+.project-frame img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); border-radius: 30px; object-fit: cover; background: var(--c-sunk); pointer-events: none; }
 .project:hover .project-frame { transform: translateY(-6px); box-shadow: 0 34px 64px var(--c-shade-20); }
 .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 32px; margin-top: 15px; padding: 0 8px; }
 .project-title { overflow: hidden; color: var(--title); font-size: 17px; text-overflow: ellipsis; white-space: nowrap; }
@@ -131,8 +131,8 @@ main { overflow-x: clip; } /* Cards past the sides never widen the page. */
   .project { position: static; width: auto; transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
   .project.is-extra { display: none; }
   .more:not([hidden]) { display: flex; justify-content: center; width: calc(100% - 32px); margin: 32px 16px 0; border: 0; font-family: inherit; }
-  .project-frame { padding: 6px; border-radius: 28px; }
-  .project-frame img { border-radius: 22px; }
+  .project-frame { padding: 2px; border-radius: 28px; }
+  .project-frame img { border-radius: 26px; }
   .project-meta { margin-top: 10px; }
   .project-title { font-size: 17px; }
   .is-opening:not(.feed-drop) .project > * { opacity: 0; }
